@@ -1,0 +1,281 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix popup overlay backdrop and add edit/remove actions across all modules",
+  "requirements": [
+    {
+      "id": "REQ-30",
+      "summary": "Implement complete dark backdrop overlay for all dialog components",
+      "acceptanceCriteria": [
+        "All dialog components render with a full dark backdrop that completely hides background content",
+        "No UI mixing or overlap between popup dialogs and background content",
+        "Backdrop is consistently applied across all dialog types (Add, Edit, Create forms)",
+        "Dialog content layers properly above the backdrop with proper z-index",
+        "Backdrop prevents interaction with background elements while dialog is open"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CustomerFormDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/SupplierFormDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/BillingFormDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/PurchaseOrderDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/AddProductDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/PaymentDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/RetailEntryDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupDialog.tsx",
+          "operation": "modify",
+          "description": "Add or enhance Dialog overlay prop to render a full dark backdrop. Ensure the backdrop covers the entire viewport with high z-index and prevents background interaction. Apply consistent backdrop styling (e.g., bg-black/80 or bg-gray-900/90) to completely hide background content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Add edit and remove action buttons to Customers module",
+      "acceptanceCriteria": [
+        "Edit button is visible on each customer card",
+        "Remove button is visible on each customer card",
+        "Edit button opens CustomerFormDialog with pre-populated customer data",
+        "Remove button deletes the customer record after confirmation",
+        "Both actions work reliably across all customer records"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CustomerDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each customer card. Edit button opens CustomerFormDialog with pre-populated customer data (including customerCode, companyName, address, phoneNumber, customerType, and contacts array). Remove button triggers confirmation dialog then calls useDeleteCustomer mutation with the customerCode. Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/CustomerFormDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional customer prop for editing. When customer prop is provided, pre-populate all form fields (companyName, address, phoneNumber, customerType, contacts). Switch between useAddCustomer (for new) and useUpdateCustomer (for editing) mutations based on whether customer prop exists. Display appropriate dialog title ('Add Customer' vs 'Edit Customer')."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Add edit and remove action buttons to Suppliers module",
+      "acceptanceCriteria": [
+        "Edit button is visible on each supplier card",
+        "Remove button is visible on each supplier card",
+        "Edit button opens SupplierFormDialog with pre-populated supplier data",
+        "Remove button deletes the supplier record after confirmation",
+        "Both actions work reliably across all supplier records"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SupplierDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each supplier card. Edit button opens SupplierFormDialog with pre-populated supplier data (including supplierCode, companyName, and contacts array). Remove button triggers confirmation dialog then calls useDeleteSupplier mutation with the supplierCode. Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/SupplierFormDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional supplier prop for editing. When supplier prop is provided, pre-populate all form fields (companyName, contacts). Switch between useAddSupplier (for new) and useUpdateSupplier (for editing) mutations based on whether supplier prop exists. Display appropriate dialog title ('Add Supplier' vs 'Edit Supplier')."
+        }
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "summary": "Add edit and remove action buttons to Purchase module",
+      "acceptanceCriteria": [
+        "Edit button is visible on each purchase order card",
+        "Remove button is visible on each purchase order card",
+        "Edit button opens PurchaseOrderDialog with pre-populated order data and line items",
+        "Remove button deletes the purchase order record after confirmation",
+        "Both actions work reliably across all purchase orders"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PurchaseOrdersPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each purchase order card. Edit button opens PurchaseOrderDialog with pre-populated order data (including supplierCode, lineItems array with all product details, orderedQuantity, receivedQuantity, pendingQuantity, and products array). Remove button triggers confirmation dialog then calls useDeletePurchaseOrder mutation with the supplierCode. Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/PurchaseOrderDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional purchaseOrder prop for editing. When purchaseOrder prop is provided, pre-populate supplier selection and all line items with their quantities, rates, and calculated pricing. Switch between useCreatePurchaseOrder (for new) and useUpdatePurchaseOrder (for editing) mutations based on whether purchaseOrder prop exists. Display appropriate dialog title ('Create Purchase Order' vs 'Edit Purchase Order')."
+        }
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "summary": "Add edit and remove action buttons to Depot module",
+      "acceptanceCriteria": [
+        "Edit button is visible for each product row in the depot table",
+        "Remove button is visible for each product row in the depot table",
+        "Edit button opens AddProductDialog with pre-populated product data",
+        "Remove button deletes the product record after confirmation",
+        "Both actions work reliably across all depot products"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DepotPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove action buttons to each product row in the depot inventory table. Edit button opens AddProductDialog with pre-populated product data (including productName, quantity, unit, and all pricing fields in sellPricing: purchasePrice, wholesalePrice, retailPrice, salesPrice, profitPercentage). Remove button triggers confirmation dialog then calls useDeleteProduct mutation with the productName. Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/AddProductDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional product prop for editing. When product prop is provided, pre-populate all form fields (productName, quantity, unit, purchasePrice, wholesalePrice, retailPrice, salesPrice, profitPercentage from sellPricing). Switch between useAddProductToDepot (for new) and useUpdateProduct (for editing) mutations based on whether product prop exists. Display appropriate dialog title ('Add Product' vs 'Edit Product'). For edit mode, disable productName field to prevent changing the identifier."
+        }
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "summary": "Add edit and remove action buttons to Billing module",
+      "acceptanceCriteria": [
+        "Edit button is visible on each billing record card",
+        "Remove button is visible on each billing record card",
+        "Edit button opens BillingFormDialog with pre-populated billing data and line items",
+        "Remove button deletes the billing record after confirmation",
+        "Both actions work reliably across all billing records"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BillingPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each billing record card. Edit button opens BillingFormDialog with pre-populated billing data (including customerCode, customerType, lineItems array with productName/quantity/rate/totalAmount, totalAmount, and createdAt). Remove button triggers confirmation dialog then calls useDeleteBilling mutation with the customerCode. Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/BillingFormDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional billing prop for editing. When billing prop is provided, pre-populate customer selection, customer type, all line items with their quantities and rates, and calculated totals. Switch between useCreateBilling (for new) and useUpdateBilling (for editing) mutations based on whether billing prop exists. Display appropriate dialog title ('Create Billing' vs 'Edit Billing')."
+        }
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "summary": "Add edit and remove action buttons to Payments module",
+      "acceptanceCriteria": [
+        "Edit button is visible for each payment record",
+        "Remove button is visible for each payment record",
+        "Edit button opens PaymentDialog with pre-populated payment data",
+        "Remove button deletes the payment record after confirmation",
+        "Both actions work reliably across all payment records"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PaymentsPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each payment record in the list. Edit button opens PaymentDialog with pre-populated payment data (including amount, paymentMode, and createdAt). Remove button triggers confirmation dialog then calls useDeletePayment mutation with a payment identifier (use amount as string key per backend interface). Include proper loading and error states for delete operations."
+        },
+        {
+          "path": "frontend/src/components/PaymentDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional payment prop for editing. When payment prop is provided, pre-populate amount and paymentMode fields. Switch between useAddPayment (for new) and useUpdatePayment (for editing) mutations based on whether payment prop exists. Display appropriate dialog title ('Add Payment' vs 'Edit Payment'). Pass payment identifier (amount as string) to update mutation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "summary": "Add edit and remove action buttons to Retail Account module",
+      "acceptanceCriteria": [
+        "Edit button is visible for each income entry",
+        "Remove button is visible for each income entry",
+        "Edit button is visible for each expense entry",
+        "Remove button is visible for each expense entry",
+        "Edit button opens RetailEntryDialog with pre-populated entry data",
+        "Remove button deletes the entry record after confirmation",
+        "Both actions work reliably across all income and expense entries"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/RetailAccountPage.tsx",
+          "operation": "modify",
+          "description": "Add Edit and Remove buttons to each income and expense entry in both tabs. Edit button opens RetailEntryDialog with pre-populated entry data (including description, amount, createdAt, and optional billImage). Remove button triggers confirmation dialog then calls useDeleteRetailEntry mutation with the expense description as identifier. Include proper loading and error states for delete operations. Handle both income and expense entries consistently."
+        },
+        {
+          "path": "frontend/src/components/RetailEntryDialog.tsx",
+          "operation": "modify",
+          "description": "Enhance dialog to support edit mode. Accept optional entry prop (Expense type) and entryType prop ('income' or 'expense') for editing. When entry prop is provided, pre-populate description, amount, and billImage fields. Switch between useAddExpense (for new) and useUpdateRetailEntry (for editing) mutations based on whether entry prop exists. Display appropriate dialog title ('Add Income/Expense' vs 'Edit Income/Expense'). Pass expense description as identifier to update/delete mutations."
+        }
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "summary": "Add edit functionality to Company Details module",
+      "acceptanceCriteria": [
+        "Company details form allows editing and saving company information",
+        "Success feedback is displayed when company details are updated",
+        "All company detail fields (name, address, phone, contact person) are editable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CompanyDetailsPage.tsx",
+          "operation": "modify",
+          "description": "Verify the existing company details form supports editing and saving. Ensure all fields (name, address, phoneNumber, contactPerson) are editable. Add or enhance success toast/feedback message when company details are saved via useAddCompany mutation. If needed, fetch existing company details to pre-populate the form for editing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "summary": "Create React Query mutation hooks for all delete operations",
+      "acceptanceCriteria": [
+        "useDeleteCustomer mutation hook is implemented and invalidates customer queries",
+        "useDeleteSupplier mutation hook is implemented and invalidates supplier queries",
+        "useDeletePurchaseOrder mutation hook is implemented and invalidates purchase order queries",
+        "useDeleteProduct mutation hook is implemented and invalidates depot product queries",
+        "useDeleteBilling mutation hook is implemented and invalidates billing queries",
+        "useDeletePayment mutation hook is implemented and invalidates payment queries",
+        "useDeleteRetailEntry mutation hook is implemented and invalidates retail account queries",
+        "Each hook properly invalidates relevant queries after successful deletion"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query mutation hooks for all delete operations: useDeleteCustomer (takes customerCode), useDeleteSupplier (takes supplierCode), useDeletePurchaseOrder (takes supplierCode), useDeleteProduct (takes productName), useDeleteBilling (takes customerCode), useDeletePayment (takes paymentKey as string), and useDeleteRetailEntry (takes expenseDescription). Each hook calls the corresponding backend delete method and invalidates relevant query keys on success (e.g., useDeleteCustomer invalidates 'customers' query, useDeleteProduct invalidates 'depotInventory' query). Include error handling with toast notifications."
+        }
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "summary": "Create React Query mutation hooks for all update operations",
+      "acceptanceCriteria": [
+        "useUpdateCustomer mutation hook is implemented and invalidates customer queries",
+        "useUpdateSupplier mutation hook is implemented and invalidates supplier queries",
+        "useUpdatePurchaseOrder mutation hook is implemented and invalidates purchase order queries",
+        "useUpdateProduct mutation hook is implemented and invalidates depot product queries",
+        "useUpdateBilling mutation hook is implemented and invalidates billing queries",
+        "useUpdatePayment mutation hook is implemented and invalidates payment queries",
+        "useUpdateRetailEntry mutation hook is implemented and invalidates retail account queries",
+        "Each hook properly invalidates relevant queries after successful update"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query mutation hooks for all update operations: useUpdateCustomer (takes customerCode and updatedProfile), useUpdateSupplier (takes supplierCode and updatedProfile), useUpdatePurchaseOrder (takes supplierCode and updatedOrder), useUpdateProduct (takes productName and updatedProduct), useUpdateBilling (takes customerCode and updatedBilling), useUpdatePayment (takes paymentKey and updatedPayment), and useUpdateRetailEntry (takes expenseDescription and updatedExpense). Each hook calls the corresponding backend update method with the identifier and updated data object, then invalidates relevant query keys on success (e.g., useUpdateCustomer invalidates 'customers' query). Include success toast notifications and error handling."
+        }
+      ]
+    }
+  ]
+}

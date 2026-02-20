@@ -1,0 +1,329 @@
+{
+  "kind": "build_request",
+  "title": "Fix popup overlay backdrop and add edit/remove actions across all modules",
+  "projectName": "Pan Shop ERP",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-30",
+      "text": "Implement a complete invisible dark backdrop overlay for all dialog components across the application. When any dialog opens (Add, Edit, Create forms), the background content must be completely hidden behind a full dark overlay with no UI mixing or overlap. Apply this to all dialogs in: CustomerFormDialog, SupplierFormDialog, BillingFormDialog, PurchaseOrderDialog, AddProductDialog, PaymentDialog, RetailEntryDialog, and ProfileSetupDialog.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "In all tabs, the background content is mixing with the popup window. When opening any Add/Edit/Create popup: The background must be completely hidden. Only the active popup window should be visible. No overlapping or mixed UI elements.",
+          "Complete invisible",
+          "Yes all dialog types"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All dialog components render with a full dark backdrop that completely hides background content",
+        "No UI mixing or overlap between popup dialogs and background content",
+        "Backdrop is consistently applied across all dialog types (Add, Edit, Create forms)",
+        "Dialog content layers properly above the backdrop with proper z-index",
+        "Backdrop prevents interaction with background elements while dialog is open"
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Add edit and remove action buttons to the Customers module (CustomerDashboardPage). Each customer card must display edit and remove buttons that allow users to modify customer details or delete customer records. Edit button opens CustomerFormDialog pre-populated with existing customer data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible on each customer card",
+        "Remove button is visible on each customer card",
+        "Edit button opens CustomerFormDialog with pre-populated customer data",
+        "Remove button deletes the customer record after confirmation",
+        "Both actions work reliably across all customer records"
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Add edit and remove action buttons to the Suppliers module (SupplierDashboardPage). Each supplier card must display edit and remove buttons that allow users to modify supplier details or delete supplier records. Edit button opens SupplierFormDialog pre-populated with existing supplier data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible on each supplier card",
+        "Remove button is visible on each supplier card",
+        "Edit button opens SupplierFormDialog with pre-populated supplier data",
+        "Remove button deletes the supplier record after confirmation",
+        "Both actions work reliably across all supplier records"
+      ]
+    },
+    {
+      "id": "REQ-33",
+      "text": "Add edit and remove action buttons to the Purchase module (PurchaseOrdersPage). Each purchase order card must display edit and remove buttons that allow users to modify purchase order details or delete purchase order records. Edit button opens PurchaseOrderDialog pre-populated with existing order data including all line items.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible on each purchase order card",
+        "Remove button is visible on each purchase order card",
+        "Edit button opens PurchaseOrderDialog with pre-populated order data and line items",
+        "Remove button deletes the purchase order record after confirmation",
+        "Both actions work reliably across all purchase orders"
+      ]
+    },
+    {
+      "id": "REQ-34",
+      "text": "Add edit and remove action buttons to the Depot module (DepotPage). Each product row in the depot inventory table must display edit and remove buttons that allow users to modify product details (name, quantity, pricing) or delete product records. Edit button opens AddProductDialog pre-populated with existing product data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible for each product row in the depot table",
+        "Remove button is visible for each product row in the depot table",
+        "Edit button opens AddProductDialog with pre-populated product data",
+        "Remove button deletes the product record after confirmation",
+        "Both actions work reliably across all depot products"
+      ]
+    },
+    {
+      "id": "REQ-35",
+      "text": "Add edit and remove action buttons to the Billing module (BillingPage). Each billing record card must display edit and remove buttons that allow users to modify billing details or delete billing records. Edit button opens BillingFormDialog pre-populated with existing billing data including all line items and customer information.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible on each billing record card",
+        "Remove button is visible on each billing record card",
+        "Edit button opens BillingFormDialog with pre-populated billing data and line items",
+        "Remove button deletes the billing record after confirmation",
+        "Both actions work reliably across all billing records"
+      ]
+    },
+    {
+      "id": "REQ-36",
+      "text": "Add edit and remove action buttons to the Payments module (PaymentsPage). Each payment record must display edit and remove buttons that allow users to modify payment details (amount, mode) or delete payment records. Edit button opens PaymentDialog pre-populated with existing payment data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible for each payment record",
+        "Remove button is visible for each payment record",
+        "Edit button opens PaymentDialog with pre-populated payment data",
+        "Remove button deletes the payment record after confirmation",
+        "Both actions work reliably across all payment records"
+      ]
+    },
+    {
+      "id": "REQ-37",
+      "text": "Add edit and remove action buttons to the Retail Account module (RetailAccountPage) for both income and expense entries. Each entry (income or expense) must display edit and remove buttons that allow users to modify entry details (description, amount, bill image) or delete entries. Edit button opens RetailEntryDialog pre-populated with existing entry data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Edit button is visible for each income entry",
+        "Remove button is visible for each income entry",
+        "Edit button is visible for each expense entry",
+        "Remove button is visible for each expense entry",
+        "Edit button opens RetailEntryDialog with pre-populated entry data",
+        "Remove button deletes the entry record after confirmation",
+        "Both actions work reliably across all income and expense entries"
+      ]
+    },
+    {
+      "id": "REQ-38",
+      "text": "Add edit functionality to the Company Details module (CompanyDetailsPage). The existing form already allows editing company information. Ensure the form properly saves updates and displays success feedback when company details are modified.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Company details form allows editing and saving company information",
+        "Success feedback is displayed when company details are updated",
+        "All company detail fields (name, address, phone, contact person) are editable"
+      ]
+    },
+    {
+      "id": "REQ-39",
+      "text": "Implement backend delete operations for all modules. Add delete methods in main.mo for: deleteCustomer, deleteSupplier, deletePurchaseOrder, deleteProduct (depot), deleteBilling, deletePayment, and deleteRetailEntry (income/expense). Each delete method must verify the resource exists and handle proper deletion from the respective HashMap storage.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend implements deleteCustomer method that removes customer records",
+        "Backend implements deleteSupplier method that removes supplier records",
+        "Backend implements deletePurchaseOrder method that removes purchase order records",
+        "Backend implements deleteProduct method that removes depot inventory records",
+        "Backend implements deleteBilling method that removes billing records",
+        "Backend implements deletePayment method that removes payment records",
+        "Backend implements deleteRetailEntry method that removes retail account entries",
+        "Each delete method verifies the record exists before deletion",
+        "Each delete method returns success/failure status"
+      ]
+    },
+    {
+      "id": "REQ-40",
+      "text": "Implement backend update operations for all modules. Add update methods in main.mo for: updateCustomer, updateSupplier, updatePurchaseOrder, updateProduct (depot), updateBilling, updatePayment, and updateRetailEntry. Each update method must verify the resource exists, validate the new data, and update the respective HashMap storage while preserving the original ID and creation timestamp.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend implements updateCustomer method that modifies customer records",
+        "Backend implements updateSupplier method that modifies supplier records",
+        "Backend implements updatePurchaseOrder method that modifies purchase order records",
+        "Backend implements updateProduct method that modifies depot inventory records",
+        "Backend implements updateBilling method that modifies billing records",
+        "Backend implements updatePayment method that modifies payment records",
+        "Backend implements updateRetailEntry method that modifies retail account entries",
+        "Each update method verifies the record exists before updating",
+        "Each update method preserves original ID and creation timestamp",
+        "Each update method returns the updated record or error status"
+      ]
+    },
+    {
+      "id": "REQ-41",
+      "text": "Create React Query mutation hooks in useQueries.ts for all delete operations: useDeleteCustomer, useDeleteSupplier, useDeletePurchaseOrder, useDeleteProduct, useDeleteBilling, useDeletePayment, and useDeleteRetailEntry. Each hook must invalidate relevant queries after successful deletion to refresh the UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useDeleteCustomer mutation hook is implemented and invalidates customer queries",
+        "useDeleteSupplier mutation hook is implemented and invalidates supplier queries",
+        "useDeletePurchaseOrder mutation hook is implemented and invalidates purchase order queries",
+        "useDeleteProduct mutation hook is implemented and invalidates depot product queries",
+        "useDeleteBilling mutation hook is implemented and invalidates billing queries",
+        "useDeletePayment mutation hook is implemented and invalidates payment queries",
+        "useDeleteRetailEntry mutation hook is implemented and invalidates retail account queries",
+        "Each hook properly invalidates relevant queries after successful deletion"
+      ]
+    },
+    {
+      "id": "REQ-42",
+      "text": "Create React Query mutation hooks in useQueries.ts for all update operations: useUpdateCustomer, useUpdateSupplier, useUpdatePurchaseOrder, useUpdateProduct, useUpdateBilling, useUpdatePayment, and useUpdateRetailEntry. Each hook must invalidate relevant queries after successful update to refresh the UI with the latest data.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-7"
+        ],
+        "quotes": [
+          "Also in all tabs make sure edit and remove option available",
+          "Yes every module"
+        ]
+      },
+      "acceptanceCriteria": [
+        "useUpdateCustomer mutation hook is implemented and invalidates customer queries",
+        "useUpdateSupplier mutation hook is implemented and invalidates supplier queries",
+        "useUpdatePurchaseOrder mutation hook is implemented and invalidates purchase order queries",
+        "useUpdateProduct mutation hook is implemented and invalidates depot product queries",
+        "useUpdateBilling mutation hook is implemented and invalidates billing queries",
+        "useUpdatePayment mutation hook is implemented and invalidates payment queries",
+        "useUpdateRetailEntry mutation hook is implemented and invalidates retail account queries",
+        "Each hook properly invalidates relevant queries after successful update"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify Internet Identity authentication hooks (frontend/src/hooks/useInternetIdentity.ts, useInternetIdentity.tsx, useActor.ts)",
+    "Do not modify main.tsx entry point",
+    "Do not modify or edit read-only UI component sources in frontend/src/components/ui directory",
+    "Preserve single-actor architecture in backend - all Motoko logic remains in main.mo",
+    "Maintain existing data structures and IDs when implementing update operations",
+    "Ensure all dialog backdrop implementations are consistent across all dialog components"
+  ],
+  "nonGoals": [
+    "Modifying authentication or identity management beyond existing Internet Identity setup",
+    "Adding new modules or features beyond edit/remove functionality",
+    "Changing existing business logic or calculation formulas",
+    "Implementing bulk delete or bulk edit operations",
+    "Adding user permission levels or role-based access control for delete operations"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

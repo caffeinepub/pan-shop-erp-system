@@ -1,0 +1,513 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "ERP system for wholesale and retail pan shop with accounting features similar to Vyapar app, including company/customer/supplier management, purchase and sales tracking with estimate generation, inventory management with central depot, dual pricing (wholesale/retail), automatic profit calculations with alerts, payment tracking, monthly closing reports, and retail account module for daily income/expenses",
+  "architectural_notes": [
+    "ERP system with Vyapar-like accounting features for wholesale/retail pan shop",
+    "Central depot model with admin control for inventory distribution",
+    "Dual pricing system: wholesale and retail with separate profit margins",
+    "Estimate-based workflow (not invoice) with internal tracking only",
+    "Auto-calculation engine for rate/qty/total with manual override capability",
+    "Alert system for abnormal price changes requiring approval",
+    "Monthly closing and reminder automation",
+    "Multi-contact support per customer/supplier entity",
+    "Payment tracking with cash/online modes",
+    "1+ year data retention requirement"
+  ],
+  "known_issues": [],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-company-details-management-module-to-store-and-manage-company-name-full-address-phone-number-and-designated-contact-person-this-information-must-be-accessible-across-the-software-for-company-identification",
+      "title": "Create company details management module to store and manage company name, full address, phone number, and designated contact person. This information must be accessible across the software for company identification.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-customer-dashboard-with-customer-profiles-containing-company-name-unique-company-code-address-phone-number-and-support-for-multiple-contact-persons-each-with-name-and-phone-number",
+      "title": "Implement customer dashboard with customer profiles containing company name, unique company code, address, phone number, and support for multiple contact persons (each with name and phone number).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-purchase-dashboard-to-track-suppliers-with-company-name-company-code-and-multiple-contact-persons-with-phone-numbers",
+      "title": "Create purchase dashboard to track suppliers with company name, company code, and multiple contact persons with phone numbers.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-estimate-generation-system-that-creates-internal-estimate-numbers-for-tracking-on-printed-or-shared-documents-only-display-the-word-estimate-without-showing-the-estimate-number",
+      "title": "Implement estimate generation system that creates internal estimate numbers for tracking. On printed or shared documents, only display the word 'Estimate' without showing the estimate number.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-dual-pricing-system-supporting-both-wholesale-and-retail-pricing-when-wholesale-is-selected-clearly-mark-prices-as-wholesale-when-retail-is-selected-clearly-show-prices-as-retail-prices-throughout-the-interface",
+      "title": "Implement dual pricing system supporting both wholesale and retail pricing. When wholesale is selected, clearly mark prices as wholesale. When retail is selected, clearly show prices as retail prices throughout the interface.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-central-admin-controlled-depot-module-where-all-purchased-products-are-initially-stored-implement-inventory-distribution-system-from-depot-to-wholesalers-retailers-or-branches",
+      "title": "Create central admin-controlled depot module where all purchased products are initially stored. Implement inventory distribution system from depot to wholesalers, retailers, or branches.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-order-quantity-tracking-showing-ordered-quantity-received-quantity-and-pending-quantity-for-each-purchase-order-display-pending-quantity-until-full-order-is-received",
+      "title": "Implement order quantity tracking showing ordered quantity, received quantity, and pending quantity for each purchase order. Display pending quantity until full order is received.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-monthly-reminder-system-allowing-users-to-select-a-specific-monthly-reminder-date-on-the-selected-date-automatically-display-pending-payments-and-orders-and-generate-reminders-for-customers",
+      "title": "Create monthly reminder system allowing users to select a specific monthly reminder date. On the selected date, automatically display pending payments and orders, and generate reminders for customers.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-monthly-closing-report-generation-at-month-end-including-purchases-sales-expenses-and-profit-clearly-indicate-final-net-profit-or-loss-in-the-report",
+      "title": "Create monthly closing report generation at month-end including purchases, sales, expenses, and profit. Clearly indicate final net profit or loss in the report.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-payment-tracking-system-supporting-cash-and-online-payment-modes-for-both-receiving-and-sending-payments",
+      "title": "Implement payment tracking system supporting cash and online payment modes for both receiving and sending payments.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-retail-account-module-with-daily-income-and-daily-expenses-tracking-each-entry-must-include-description-and-amount-fields-with-optional-bill-image-upload",
+      "title": "Create retail account module with daily income and daily expenses tracking. Each entry must include description and amount fields, with optional bill image upload.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-professional-modern-interface-with-a-clean-color-palette-suitable-for-business-management-software-use-a-cohesive-design-system-with-consistent-spacing-typography-and-component-styling-throughout-the-erp-system-the-visual-style-should-convey-reliability-and-efficiency-appropriate-for-accounting-and-inventory-management",
+      "title": "Design a professional, modern interface with a clean color palette suitable for business management software. Use a cohesive design system with consistent spacing, typography, and component styling throughout the ERP system. The visual style should convey reliability and efficiency appropriate for accounting and inventory management.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-the-sidebar-navigation-in-layout-tsx-to-a-horizontal-top-menu-bar-with-traditional-desktop-application-styling-all-current-sidebar-menu-items-dashboard-customers-suppliers-purchase-depot-sales-payments-reminders-monthly-report-retail-account-company-details-should-be-displayed-horizontally-at-the-top-of-the-page-with-appropriate-spacing-and-hover-states",
+      "title": "Convert the sidebar navigation in Layout.tsx to a horizontal top menu bar with traditional desktop application styling. All current sidebar menu items (Dashboard, Customers, Suppliers, Purchase, Depot, Sales, Payments, Reminders, Monthly Report, Retail Account, Company Details) should be displayed horizontally at the top of the page with appropriate spacing and hover states.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rename-the-purchase-order-navigation-tab-to-purchase-throughout-the-application-including-in-layout-tsx-navigation-menu-route-configuration-in-app-tsx-and-the-purchaseorderspage-tsx-component-title",
+      "title": "Rename the 'Purchase Order' navigation tab to 'Purchase' throughout the application, including in Layout.tsx navigation menu, route configuration in App.tsx, and the PurchaseOrdersPage.tsx component title.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-automatic-code-generation-for-customers-in-the-backend-when-a-new-customer-is-created-generate-a-unique-customer-code-automatically-e-g-cust001-cust002-incrementing-sequentially-remove-manual-customer-code-input-from-customerformdialog-tsx-and-display-the-auto-generated-code-in-the-customer-list",
+      "title": "Implement automatic code generation for customers in the backend. When a new customer is created, generate a unique customer code automatically (e.g., CUST001, CUST002, incrementing sequentially). Remove manual customer code input from CustomerFormDialog.tsx and display the auto-generated code in the customer list.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-automatic-code-generation-for-suppliers-in-the-backend-when-a-new-supplier-is-created-generate-a-unique-supplier-code-automatically-e-g-supp001-supp002-incrementing-sequentially-remove-manual-supplier-code-input-from-supplierformdialog-tsx-and-display-the-auto-generated-code-in-the-supplier-list",
+      "title": "Implement automatic code generation for suppliers in the backend. When a new supplier is created, generate a unique supplier code automatically (e.g., SUPP001, SUPP002, incrementing sequentially). Remove manual supplier code input from SupplierFormDialog.tsx and display the auto-generated code in the supplier list.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-customer-type-field-to-the-customer-data-model-in-the-backend-with-two-options-wholesaler-and-retailer-update-customerformdialog-tsx-to-include-a-dropdown-or-radio-button-selector-for-customer-type-during-customer-creation-display-the-customer-type-in-the-customer-dashboard-cards",
+      "title": "Add a 'Customer Type' field to the Customer data model in the backend with two options: 'Wholesaler' and 'Retailer'. Update CustomerFormDialog.tsx to include a dropdown or radio button selector for customer type during customer creation. Display the customer type in the customer dashboard cards.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-purchase-line-items-data-model-in-the-backend-to-include-product-name-quantity-rate-total-amount-wholesale-amount-wholesale-percentage-retail-price-and-retail-percentage-modify-purchaseorderdialog-tsx-to-capture-all-these-fields-for-each-line-item-in-a-purchase-order",
+      "title": "Update the Purchase line items data model in the backend to include: product name, quantity, rate, total amount, wholesale amount, wholesale percentage, retail price, and retail percentage. Modify PurchaseOrderDialog.tsx to capture all these fields for each line item in a purchase order.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-reciprocal-calculation-logic-in-the-purchase-line-items-form-where-changing-the-wholesale-price-or-wholesale-percentage-automatically-recalculates-the-retail-price-and-retail-percentage-and-vice-versa-when-a-user-enters-wholesale-amount-and-percentage-the-system-calculates-retail-price-and-percentage-when-retail-price-and-percentage-are-entered-wholesale-values-are-recalculated-accordingly",
+      "title": "Implement reciprocal calculation logic in the Purchase line items form where changing the wholesale price or wholesale percentage automatically recalculates the retail price and retail percentage, and vice versa. When a user enters wholesale amount and percentage, the system calculates retail price and percentage. When retail price and percentage are entered, wholesale values are recalculated accordingly.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rename-the-estimate-or-estimates-tab-to-billing-throughout-the-application-including-in-layout-tsx-navigation-menu-route-configuration-in-app-tsx-and-the-estimatespage-tsx-component-rename-to-billingpage-tsx-update-all-references-from-estimate-to-billing",
+      "title": "Rename the 'Estimate' or 'Estimates' tab to 'Billing' throughout the application, including in Layout.tsx navigation menu, route configuration in App.tsx, and the EstimatesPage.tsx component (rename to BillingPage.tsx). Update all references from 'Estimate' to 'Billing'.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-automatic-pricing-in-the-billing-module-formerly-estimate-when-adding-a-product-to-a-billing-line-item-the-system-must-automatically-fetch-the-most-recent-purchase-record-for-that-product-if-the-customer-type-is-wholesaler-apply-the-wholesale-price-from-the-most-recent-purchase-if-the-customer-type-is-retailer-apply-the-retail-price-from-the-most-recent-purchase-display-the-applied-rate-in-the-line-item",
+      "title": "Implement automatic pricing in the Billing module (formerly Estimate). When adding a product to a billing line item, the system must automatically fetch the most recent purchase record for that product. If the customer type is 'Wholesaler', apply the wholesale price from the most recent purchase. If the customer type is 'Retailer', apply the retail price from the most recent purchase. Display the applied rate in the line item.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-billing-line-items-to-include-product-name-quantity-rate-and-total-amount-the-rate-should-be-automatically-populated-based-on-customer-type-and-most-recent-purchase-record-as-specified-in-req-28-total-amount-should-be-calculated-as-quantity-multiplied-by-rate",
+      "title": "Update the Billing line items to include: product name, quantity, rate, and total amount. The rate should be automatically populated based on customer type and most recent purchase record as specified in REQ-28. Total amount should be calculated as quantity multiplied by rate.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-complete-invisible-dark-backdrop-overlay-for-all-dialog-components-across-the-application-when-any-dialog-opens-add-edit-create-forms-the-background-content-must-be-completely-hidden-behind-a-full-dark-overlay-with-no-ui-mixing-or-overlap-apply-this-to-all-dialogs-in-customerformdialog-supplierformdialog-billingformdialog-purchaseorderdialog-addproductdialog-paymentdialog-retailentrydialog-and-profilesetupdialog",
+      "title": "Implement a complete invisible dark backdrop overlay for all dialog components across the application. When any dialog opens (Add, Edit, Create forms), the background content must be completely hidden behind a full dark overlay with no UI mixing or overlap. Apply this to all dialogs in: CustomerFormDialog, SupplierFormDialog, BillingFormDialog, PurchaseOrderDialog, AddProductDialog, PaymentDialog, RetailEntryDialog, and ProfileSetupDialog.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-customers-module-customerdashboardpage-each-customer-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-customer-details-or-delete-customer-records-edit-button-opens-customerformdialog-pre-populated-with-existing-customer-data",
+      "title": "Add edit and remove action buttons to the Customers module (CustomerDashboardPage). Each customer card must display edit and remove buttons that allow users to modify customer details or delete customer records. Edit button opens CustomerFormDialog pre-populated with existing customer data.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-suppliers-module-supplierdashboardpage-each-supplier-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-supplier-details-or-delete-supplier-records-edit-button-opens-supplierformdialog-pre-populated-with-existing-supplier-data",
+      "title": "Add edit and remove action buttons to the Suppliers module (SupplierDashboardPage). Each supplier card must display edit and remove buttons that allow users to modify supplier details or delete supplier records. Edit button opens SupplierFormDialog pre-populated with existing supplier data.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-purchase-module-purchaseorderspage-each-purchase-order-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-purchase-order-details-or-delete-purchase-order-records-edit-button-opens-purchaseorderdialog-pre-populated-with-existing-order-data-including-all-line-items",
+      "title": "Add edit and remove action buttons to the Purchase module (PurchaseOrdersPage). Each purchase order card must display edit and remove buttons that allow users to modify purchase order details or delete purchase order records. Edit button opens PurchaseOrderDialog pre-populated with existing order data including all line items.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-depot-module-depotpage-each-product-row-in-the-depot-inventory-table-must-display-edit-and-remove-buttons-that-allow-users-to-modify-product-details-name-quantity-pricing-or-delete-product-records-edit-button-opens-addproductdialog-pre-populated-with-existing-product-data",
+      "title": "Add edit and remove action buttons to the Depot module (DepotPage). Each product row in the depot inventory table must display edit and remove buttons that allow users to modify product details (name, quantity, pricing) or delete product records. Edit button opens AddProductDialog pre-populated with existing product data.",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-billing-module-billingpage-each-billing-record-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-billing-details-or-delete-billing-records-edit-button-opens-billingformdialog-pre-populated-with-existing-billing-data-including-all-line-items-and-customer-information",
+      "title": "Add edit and remove action buttons to the Billing module (BillingPage). Each billing record card must display edit and remove buttons that allow users to modify billing details or delete billing records. Edit button opens BillingFormDialog pre-populated with existing billing data including all line items and customer information.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-payments-module-paymentspage-each-payment-record-must-display-edit-and-remove-buttons-that-allow-users-to-modify-payment-details-amount-mode-or-delete-payment-records-edit-button-opens-paymentdialog-pre-populated-with-existing-payment-data",
+      "title": "Add edit and remove action buttons to the Payments module (PaymentsPage). Each payment record must display edit and remove buttons that allow users to modify payment details (amount, mode) or delete payment records. Edit button opens PaymentDialog pre-populated with existing payment data.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-edit-and-remove-action-buttons-to-the-retail-account-module-retailaccountpage-for-both-income-and-expense-entries-each-entry-income-or-expense-must-display-edit-and-remove-buttons-that-allow-users-to-modify-entry-details-description-amount-bill-image-or-delete-entries-edit-button-opens-retailentrydialog-pre-populated-with-existing-entry-data",
+      "title": "Add edit and remove action buttons to the Retail Account module (RetailAccountPage) for both income and expense entries. Each entry (income or expense) must display edit and remove buttons that allow users to modify entry details (description, amount, bill image) or delete entries. Edit button opens RetailEntryDialog pre-populated with existing entry data.",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-react-query-mutation-hooks-in-usequeries-ts-for-all-delete-operations-usedeletecustomer-usedeletesupplier-usedeletepurchaseorder-usedeleteproduct-usedeletebilling-usedeletepayment-and-usedeleteretailentry-each-hook-must-invalidate-relevant-queries-after-successful-deletion-to-refresh-the-ui",
+      "title": "Create React Query mutation hooks in useQueries.ts for all delete operations: useDeleteCustomer, useDeleteSupplier, useDeletePurchaseOrder, useDeleteProduct, useDeleteBilling, useDeletePayment, and useDeleteRetailEntry. Each hook must invalidate relevant queries after successful deletion to refresh the UI.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-react-query-mutation-hooks-in-usequeries-ts-for-all-update-operations-useupdatecustomer-useupdatesupplier-useupdatepurchaseorder-useupdateproduct-useupdatebilling-useupdatepayment-and-useupdateretailentry-each-hook-must-invalidate-relevant-queries-after-successful-update-to-refresh-the-ui-with-the-latest-data",
+      "title": "Create React Query mutation hooks in useQueries.ts for all update operations: useUpdateCustomer, useUpdateSupplier, useUpdatePurchaseOrder, useUpdateProduct, useUpdateBilling, useUpdatePayment, and useUpdateRetailEntry. Each hook must invalidate relevant queries after successful update to refresh the UI with the latest data.",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Company details management - store company name, address, phone, contact person",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Customer dashboard with company name, code, address, phone, multiple contacts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Purchase dashboard with supplier details and multiple contacts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Estimate generation with internal tracking numbers (not shown on prints)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Auto-calculation of rate/quantity/total for sales, purchases, expenses, profit",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Profit percentage auto-calculation with red alerts for abnormal price changes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Dual pricing system - wholesale and retail with clear price marking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Central admin-controlled depot for inventory distribution",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Order tracking - ordered, received, and pending quantities",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Monthly reminder system for pending payments and orders",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Auto-display previous pending amount on new bills/estimates",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Monthly closing report with purchases, sales, expenses, profit/loss",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Payment tracking - cash and online modes for receiving/sending",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Billing with auto-calculation, manual override, and discount visibility",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Automatic date and time assignment for billing and transactions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Data storage for at least one year of historical records",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Retail account module - daily income/expenses with description, amount, optional bill image",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Support 1-100 line items in purchase/billing with product name, qty, unit, rate, total, dual selling prices",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Implement automatic calculation logic for rate, quantity, and total amount. When rate and quantity are entered, calculate total automatically. When total is entered directly, calculate rate automatically. Apply this logic uniformly across sales, purchases, expenses, and profit entries.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Create profit percentage auto-calculation system. When purchase price and sales price are entered, automatically calculate profit percentage. When percentage is entered, auto-calculate sales price. Display red alert for abnormal or incorrect price changes and require approval for manual price override.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Implement automatic previous pending amount display when creating new bills or estimates. Show customer's previous pending amount and add it to the current bill for full visibility.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Implement billing with automatic rate and total calculations while allowing manual rate changes for special customers. Display any discount applied clearly in the final estimate.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Implement automatic date and time assignment for all billing and transactions without requiring manual adjustment.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Implement data storage system retaining at least one year of historical data for purchases, billing, and expense records.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Implement line item support for purchase and billing modules allowing 1 to 100 line items per transaction. Each line item must include product name, quantity, unit, rate, and total amount. In purchase module, provide two selling price fields with percentage options: one for wholesale and one for retail.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Convert sidebar navigation to horizontal top menu bar (traditional desktop app style)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Rename 'Purchase Order' tab to 'Purchase'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-39",
+      "summary": "Auto-generate customer codes and supplier codes. Add customer type field with two options: 'Wholesaler' and 'Retailer'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-40",
+      "summary": "Update Purchase line items to include: product name, qty, rate, total amount, wholesale amount, wholesale percentage, retail price, retail percentage. Implement reciprocal calculation where changing wholesale price/percentage automatically updates retail price/percentage and vice versa",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Rename 'Estimate' tab to 'Billing'. Implement automatic pricing: when adding products, system fetches most recent purchase record and applies wholesale price if customer is Wholesaler, or retail price if customer is Retailer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Fix popup overlay across all tabs - implement complete invisible/dark backdrop behind all dialog types (Add/Edit/Create forms) to prevent background content mixing with popups",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Add edit and remove action buttons to all modules (Customers, Suppliers, Purchase, Depot, Sales, Payments, Reminders, Monthly Report, Retail Account, Company Details, Billing) for consistent CRUD operations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-52",
+      "summary": "Add edit functionality to the Company Details module (CompanyDetailsPage). The existing form already allows editing company information. Ensure the form properly saves updates and displays success feedback when company details are modified.",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-53",
+      "summary": "Implement backend delete operations for all modules. Add delete methods in main.mo for: deleteCustomer, deleteSupplier, deletePurchaseOrder, deleteProduct (depot), deleteBilling, deletePayment, and deleteRetailEntry (income/expense). Each delete method must verify the resource exists and handle proper deletion from the respective HashMap storage.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-54",
+      "summary": "Implement backend update operations for all modules. Add update methods in main.mo for: updateCustomer, updateSupplier, updatePurchaseOrder, updateProduct (depot), updateBilling, updatePayment, and updateRetailEntry. Each update method must verify the resource exists, validate the new data, and update the respective HashMap storage while preserving the original ID and creation timestamp.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Pan Shop ERP System",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
