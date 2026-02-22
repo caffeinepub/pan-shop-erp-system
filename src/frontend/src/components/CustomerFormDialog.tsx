@@ -96,7 +96,7 @@ export default function CustomerFormDialog({ open, onOpenChange, customer }: Cus
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-background z-50">
         <DialogHeader>
           <DialogTitle>{isEditMode ? 'Edit Customer' : 'Add Customer'}</DialogTitle>
         </DialogHeader>

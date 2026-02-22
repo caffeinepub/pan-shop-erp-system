@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Label } from '../components/ui/label';
-import { useGetAllPurchaseOrders, useGetAllBillings, useGetAllExpenses } from '../hooks/useQueries';
+import { useGetAllPurchaseOrders, useGetAllBillings, useGetAllRetailEntries } from '../hooks/useQueries';
 import { TrendingUp, TrendingDown, DollarSign } from 'lucide-react';
 
 export default function MonthlyReportPage() {
@@ -14,7 +14,7 @@ export default function MonthlyReportPage() {
 
   const { data: purchaseOrders = [] } = useGetAllPurchaseOrders();
   const { data: billings = [] } = useGetAllBillings();
-  const { data: expenses = [] } = useGetAllExpenses();
+  const { data: retailEntries = [] } = useGetAllRetailEntries();
 
   const monthlyData = useMemo(() => {
     const year = parseInt(selectedYear);
@@ -26,10 +26,12 @@ export default function MonthlyReportPage() {
     };
 
     const monthlySales = billings.filter(billing => filterByMonth(billing.createdAt));
-    const monthlyExpenses = expenses.filter(exp => filterByMonth(exp.createdAt));
+    const monthlyExpenses = retailEntries
+      .filter((entry) => !entry.description.toLowerCase().includes('income'))
+      .filter(entry => filterByMonth(entry.date));
 
     const totalSales = monthlySales.reduce((sum, billing) => sum + Number(billing.totalAmount), 0);
-    const totalExpenses = monthlyExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0);
+    const totalExpenses = monthlyExpenses.reduce((sum, entry) => sum + Number(entry.amount), 0);
     const netProfit = totalSales - totalExpenses;
 
     return {
@@ -39,7 +41,7 @@ export default function MonthlyReportPage() {
       salesCount: monthlySales.length,
       expensesCount: monthlyExpenses.length
     };
-  }, [selectedYear, selectedMonth, billings, expenses]);
+  }, [selectedYear, selectedMonth, billings, retailEntries]);
 
   const months = [
     'January', 'February', 'March', 'April', 'May', 'June',

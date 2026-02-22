@@ -15,6 +15,9 @@ export interface Billing {
   'lineItems' : Array<BillingLineItem>,
   'createdAt' : Time,
   'totalAmount' : bigint,
+  'paidAmount' : number,
+  'pendingAmount' : number,
+  'previousBalance' : number,
   'customerCode' : string,
 }
 export interface BillingLineItem {
@@ -46,19 +49,7 @@ export interface Estimate {
   'amount' : bigint,
   'customerCode' : string,
 }
-export interface Expense {
-  'billImage' : [] | [ExternalBlob],
-  'createdAt' : Time,
-  'description' : string,
-  'amount' : bigint,
-}
 export type ExternalBlob = Uint8Array;
-export interface Payment {
-  'createdAt' : Time,
-  'paymentMode' : { 'cash' : null } |
-    { 'online' : null },
-  'amount' : bigint,
-}
 export interface ProductInventory {
   'sellPricing' : ProductPricing,
   'unit' : string,
@@ -73,14 +64,16 @@ export interface ProductPricing {
   'profitPercentage' : number,
 }
 export interface PurchaseLineItem {
-  'retail' : bigint,
+  'wholesaleAmount' : bigint,
+  'retailPrice' : bigint,
   'rate' : bigint,
+  'retailMarginAmount' : number,
   'retailPercentage' : bigint,
+  'wholesaleMarginAmount' : number,
   'productName' : string,
   'totalAmount' : bigint,
   'quantity' : bigint,
   'wholesalePercentage' : bigint,
-  'wholesale' : bigint,
 }
 export interface PurchaseOrder {
   'lineItems' : Array<PurchaseLineItem>,
@@ -89,6 +82,13 @@ export interface PurchaseOrder {
   'pendingQuantity' : bigint,
   'orderedQuantity' : bigint,
   'products' : Array<ProductInventory>,
+}
+export interface RetailEntry {
+  'billImage' : [] | [ExternalBlob],
+  'date' : bigint,
+  'createdAt' : Time,
+  'description' : string,
+  'amount' : bigint,
 }
 export interface SupplierProfile {
   'contacts' : Array<ContactPerson>,
@@ -134,48 +134,47 @@ export interface _SERVICE {
   '_initializeAccessControlWithSecret' : ActorMethod<[string], undefined>,
   'addCompany' : ActorMethod<[CompanyDetails], undefined>,
   'addCustomer' : ActorMethod<[CustomerProfile], string>,
-  'addExpense' : ActorMethod<[Expense], undefined>,
-  'addPayment' : ActorMethod<[Payment], undefined>,
   'addProductToDepot' : ActorMethod<[ProductInventory], undefined>,
+  'addRetailEntry' : ActorMethod<[RetailEntry], undefined>,
   'addSupplier' : ActorMethod<[SupplierProfile], string>,
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
   'calculateProfitPercentage' : ActorMethod<[bigint, bigint], number>,
-  'createBilling' : ActorMethod<[Billing], undefined>,
+  'createBilling' : ActorMethod<
+    [Billing],
+    { 'paidAmount' : number, 'previousBalance' : number }
+  >,
   'createEstimate' : ActorMethod<[string, bigint], bigint>,
   'createPurchaseOrder' : ActorMethod<[PurchaseOrder], undefined>,
   'deleteBilling' : ActorMethod<[string], undefined>,
   'deleteCustomer' : ActorMethod<[string], undefined>,
-  'deletePayment' : ActorMethod<[string], undefined>,
   'deleteProduct' : ActorMethod<[string], undefined>,
   'deletePurchaseOrder' : ActorMethod<[string], undefined>,
   'deleteRetailEntry' : ActorMethod<[string], undefined>,
   'deleteSupplier' : ActorMethod<[string], undefined>,
   'getAllBillings' : ActorMethod<[], Array<Billing>>,
   'getAllCustomers' : ActorMethod<[], Array<CustomerProfile>>,
-  'getAllExpenses' : ActorMethod<[], Array<Expense>>,
-  'getAllPayments' : ActorMethod<[], Array<Payment>>,
   'getAllPurchaseOrders' : ActorMethod<[], Array<PurchaseOrder>>,
+  'getAllRetailEntries' : ActorMethod<[], Array<RetailEntry>>,
   'getAllSuppliers' : ActorMethod<[], Array<SupplierProfile>>,
   'getBilling' : ActorMethod<[string], [] | [Billing]>,
   'getCallerUserProfile' : ActorMethod<[], [] | [UserProfile]>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
   'getCompany' : ActorMethod<[string], [] | [CompanyDetails]>,
   'getCustomer' : ActorMethod<[string], [] | [CustomerProfile]>,
+  'getCustomerPendingBalance' : ActorMethod<[string], number>,
   'getDepotInventory' : ActorMethod<[], Array<ProductInventory>>,
   'getEstimate' : ActorMethod<[bigint], [] | [Estimate]>,
-  'getExpense' : ActorMethod<[string], [] | [Expense]>,
-  'getPayment' : ActorMethod<[string], [] | [Payment]>,
   'getPurchaseOrder' : ActorMethod<[string], [] | [PurchaseOrder]>,
+  'getRetailEntry' : ActorMethod<[string], [] | [RetailEntry]>,
   'getSupplier' : ActorMethod<[string], [] | [SupplierProfile]>,
   'getUserProfile' : ActorMethod<[Principal], [] | [UserProfile]>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
   'saveCallerUserProfile' : ActorMethod<[UserProfile], undefined>,
   'updateBilling' : ActorMethod<[string, Billing], undefined>,
   'updateCustomer' : ActorMethod<[string, CustomerProfile], undefined>,
-  'updatePayment' : ActorMethod<[string, Payment], undefined>,
   'updateProduct' : ActorMethod<[string, ProductInventory], undefined>,
   'updatePurchaseOrder' : ActorMethod<[string, PurchaseOrder], undefined>,
-  'updateRetailEntry' : ActorMethod<[string, Expense], undefined>,
+  'updateRetailEntry' : ActorMethod<[string, RetailEntry], undefined>,
   'updateSupplier' : ActorMethod<[string, SupplierProfile], undefined>,
   'uploadBillImage' : ActorMethod<[ExternalBlob], ExternalBlob>,
 }

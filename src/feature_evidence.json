@@ -2,17 +2,10 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-implement-a-complete-invisible-dark-backdrop-overlay-for-all-dialog-components-across-the-application-when-any-dialog-opens-add-edit-create-forms-the-background-content-must-be-completely-hidden-behind-a-full-dark-overlay-with-no-ui-mixing-or-overlap-apply-this-to-all-dialogs-in-customerformdialog-supplierformdialog-billingformdialog-purchaseorderdialog-addproductdialog-paymentdialog-retailentrydialog-and-profilesetupdialog",
-      "featureTitle": "Implement a complete invisible dark backdrop overlay for all dialog components across the application. When any dialog opens (Add, Edit, Create forms), the background content must be completely hidden behind a full dark overlay with no UI mixing or overlap. Apply this to all dialogs in: CustomerFormDialog, SupplierFormDialog, BillingFormDialog, PurchaseOrderDialog, AddProductDialog, PaymentDialog, RetailEntryDialog, and ProfileSetupDialog.",
+      "featureId": "feature-update-retailentrydialog-tsx-to-include-a-date-picker-input-field-that-auto-populates-with-today-s-date-by-default-users-must-be-able-to-change-the-date-before-saving-the-entry-when-editing-an-existing-entry-pre-populate-the-date-picker-with-the-entry-s-saved-date",
+      "featureTitle": "Update RetailEntryDialog.tsx to include a date picker input field that auto-populates with today's date by default. Users must be able to change the date before saving the entry. When editing an existing entry, pre-populate the date picker with the entry's saved date.",
       "files": [
-        "frontend/src/components/AddProductDialog.tsx",
-        "frontend/src/components/BillingFormDialog.tsx",
-        "frontend/src/components/CustomerFormDialog.tsx",
-        "frontend/src/components/PaymentDialog.tsx",
-        "frontend/src/components/ProfileSetupDialog.tsx",
-        "frontend/src/components/PurchaseOrderDialog.tsx",
-        "frontend/src/components/RetailEntryDialog.tsx",
-        "frontend/src/components/SupplierFormDialog.tsx"
+        "frontend/src/components/RetailEntryDialog.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -24,16 +17,15 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-30"
+        "REQ-65"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-customers-module-customerdashboardpage-each-customer-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-customer-details-or-delete-customer-records-edit-button-opens-customerformdialog-pre-populated-with-existing-customer-data",
-      "featureTitle": "Add edit and remove action buttons to the Customers module (CustomerDashboardPage). Each customer card must display edit and remove buttons that allow users to modify customer details or delete customer records. Edit button opens CustomerFormDialog pre-populated with existing customer data.",
+      "featureId": "feature-update-useaddretailentry-and-useupdateretailentry-hooks-in-usequeries-ts-to-include-the-date-field-converted-to-nanosecond-timestamp-when-submitting-retail-entry-data-to-the-backend",
+      "featureTitle": "Update useAddRetailEntry and useUpdateRetailEntry hooks in useQueries.ts to include the date field (converted to nanosecond timestamp) when submitting retail entry data to the backend.",
       "files": [
-        "frontend/src/components/CustomerFormDialog.tsx",
-        "frontend/src/pages/CustomerDashboardPage.tsx"
+        "frontend/src/hooks/useQueries.ts"
       ],
       "components": [
         "authorization@4.0.0",
@@ -45,120 +37,14 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-31"
+        "REQ-66"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-suppliers-module-supplierdashboardpage-each-supplier-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-supplier-details-or-delete-supplier-records-edit-button-opens-supplierformdialog-pre-populated-with-existing-supplier-data",
-      "featureTitle": "Add edit and remove action buttons to the Suppliers module (SupplierDashboardPage). Each supplier card must display edit and remove buttons that allow users to modify supplier details or delete supplier records. Edit button opens SupplierFormDialog pre-populated with existing supplier data.",
+      "featureId": "feature-add-date-range-filter-controls-to-retailaccountpage-tsx-with-two-date-picker-inputs-labeled-from-and-to-positioned-at-the-top-of-the-page-above-the-income-and-expense-tabs-both-date-pickers-should-default-to-show-all-entries-no-date-restriction-when-the-page-loads",
+      "featureTitle": "Add date range filter controls to RetailAccountPage.tsx with two date picker inputs labeled 'From' and 'To' positioned at the top of the page above the income and expense tabs. Both date pickers should default to show all entries (no date restriction) when the page loads.",
       "files": [
-        "frontend/src/components/SupplierFormDialog.tsx",
-        "frontend/src/pages/SupplierDashboardPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-32"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-purchase-module-purchaseorderspage-each-purchase-order-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-purchase-order-details-or-delete-purchase-order-records-edit-button-opens-purchaseorderdialog-pre-populated-with-existing-order-data-including-all-line-items",
-      "featureTitle": "Add edit and remove action buttons to the Purchase module (PurchaseOrdersPage). Each purchase order card must display edit and remove buttons that allow users to modify purchase order details or delete purchase order records. Edit button opens PurchaseOrderDialog pre-populated with existing order data including all line items.",
-      "files": [
-        "frontend/src/components/PurchaseOrderDialog.tsx",
-        "frontend/src/pages/PurchaseOrdersPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-33"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-depot-module-depotpage-each-product-row-in-the-depot-inventory-table-must-display-edit-and-remove-buttons-that-allow-users-to-modify-product-details-name-quantity-pricing-or-delete-product-records-edit-button-opens-addproductdialog-pre-populated-with-existing-product-data",
-      "featureTitle": "Add edit and remove action buttons to the Depot module (DepotPage). Each product row in the depot inventory table must display edit and remove buttons that allow users to modify product details (name, quantity, pricing) or delete product records. Edit button opens AddProductDialog pre-populated with existing product data.",
-      "files": [
-        "frontend/src/components/AddProductDialog.tsx",
-        "frontend/src/pages/DepotPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-34"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-billing-module-billingpage-each-billing-record-card-must-display-edit-and-remove-buttons-that-allow-users-to-modify-billing-details-or-delete-billing-records-edit-button-opens-billingformdialog-pre-populated-with-existing-billing-data-including-all-line-items-and-customer-information",
-      "featureTitle": "Add edit and remove action buttons to the Billing module (BillingPage). Each billing record card must display edit and remove buttons that allow users to modify billing details or delete billing records. Edit button opens BillingFormDialog pre-populated with existing billing data including all line items and customer information.",
-      "files": [
-        "frontend/src/components/BillingFormDialog.tsx",
-        "frontend/src/pages/BillingPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-35"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-payments-module-paymentspage-each-payment-record-must-display-edit-and-remove-buttons-that-allow-users-to-modify-payment-details-amount-mode-or-delete-payment-records-edit-button-opens-paymentdialog-pre-populated-with-existing-payment-data",
-      "featureTitle": "Add edit and remove action buttons to the Payments module (PaymentsPage). Each payment record must display edit and remove buttons that allow users to modify payment details (amount, mode) or delete payment records. Edit button opens PaymentDialog pre-populated with existing payment data.",
-      "files": [
-        "frontend/src/components/PaymentDialog.tsx",
-        "frontend/src/pages/PaymentsPage.tsx"
-      ],
-      "components": [
-        "authorization@4.0.0",
-        "blob-storage@4.0.0",
-        "core-infrastructure@1.0.2",
-        "shadcn-ui@1.0.0",
-        "build-template-react@1.0.0",
-        "initial-app@1.0.0",
-        "github-export-icp-cli@1.0.0"
-      ],
-      "testIds": [
-        "REQ-36"
-      ],
-      "confidence": "high"
-    },
-    {
-      "featureId": "feature-add-edit-and-remove-action-buttons-to-the-retail-account-module-retailaccountpage-for-both-income-and-expense-entries-each-entry-income-or-expense-must-display-edit-and-remove-buttons-that-allow-users-to-modify-entry-details-description-amount-bill-image-or-delete-entries-edit-button-opens-retailentrydialog-pre-populated-with-existing-entry-data",
-      "featureTitle": "Add edit and remove action buttons to the Retail Account module (RetailAccountPage) for both income and expense entries. Each entry (income or expense) must display edit and remove buttons that allow users to modify entry details (description, amount, bill image) or delete entries. Edit button opens RetailEntryDialog pre-populated with existing entry data.",
-      "files": [
-        "frontend/src/components/RetailEntryDialog.tsx",
         "frontend/src/pages/RetailAccountPage.tsx"
       ],
       "components": [
@@ -171,15 +57,15 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-37"
+        "REQ-67"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-react-query-mutation-hooks-in-usequeries-ts-for-all-delete-operations-usedeletecustomer-usedeletesupplier-usedeletepurchaseorder-usedeleteproduct-usedeletebilling-usedeletepayment-and-usedeleteretailentry-each-hook-must-invalidate-relevant-queries-after-successful-deletion-to-refresh-the-ui",
-      "featureTitle": "Create React Query mutation hooks in useQueries.ts for all delete operations: useDeleteCustomer, useDeleteSupplier, useDeletePurchaseOrder, useDeleteProduct, useDeleteBilling, useDeletePayment, and useDeleteRetailEntry. Each hook must invalidate relevant queries after successful deletion to refresh the UI.",
+      "featureId": "feature-implement-client-side-date-range-filtering-logic-in-retailaccountpage-tsx-that-filters-both-income-and-expense-entries-based-on-the-selected-from-and-to-dates-when-either-date-picker-changes-automatically-filter-the-displayed-entries-to-show-only-those-falling-within-the-selected-date-range-inclusive",
+      "featureTitle": "Implement client-side date range filtering logic in RetailAccountPage.tsx that filters both income and expense entries based on the selected 'From' and 'To' dates. When either date picker changes, automatically filter the displayed entries to show only those falling within the selected date range (inclusive).",
       "files": [
-        "frontend/src/hooks/useQueries.ts"
+        "frontend/src/pages/RetailAccountPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -191,15 +77,15 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-41"
+        "REQ-68"
       ],
       "confidence": "high"
     },
     {
-      "featureId": "feature-create-react-query-mutation-hooks-in-usequeries-ts-for-all-update-operations-useupdatecustomer-useupdatesupplier-useupdatepurchaseorder-useupdateproduct-useupdatebilling-useupdatepayment-and-useupdateretailentry-each-hook-must-invalidate-relevant-queries-after-successful-update-to-refresh-the-ui-with-the-latest-data",
-      "featureTitle": "Create React Query mutation hooks in useQueries.ts for all update operations: useUpdateCustomer, useUpdateSupplier, useUpdatePurchaseOrder, useUpdateProduct, useUpdateBilling, useUpdatePayment, and useUpdateRetailEntry. Each hook must invalidate relevant queries after successful update to refresh the UI with the latest data.",
+      "featureId": "feature-update-retailaccountpage-tsx-to-display-the-date-alongside-each-income-and-expense-entry-in-the-list-format-the-date-in-a-readable-format-e-g-dd-mmm-yyyy-or-mm-dd-yyyy-entries-should-be-displayed-in-chronological-order-most-recent-first-within-each-tab",
+      "featureTitle": "Update RetailAccountPage.tsx to display the date alongside each income and expense entry in the list. Format the date in a readable format (e.g., 'DD MMM YYYY' or 'MM/DD/YYYY'). Entries should be displayed in chronological order (most recent first) within each tab.",
       "files": [
-        "frontend/src/hooks/useQueries.ts"
+        "frontend/src/pages/RetailAccountPage.tsx"
       ],
       "components": [
         "authorization@4.0.0",
@@ -211,7 +97,7 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-42"
+        "REQ-69"
       ],
       "confidence": "high"
     }

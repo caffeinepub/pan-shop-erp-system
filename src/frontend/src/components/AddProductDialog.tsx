@@ -91,7 +91,7 @@ export default function AddProductDialog({ open, onOpenChange, product }: AddPro
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-background">
+      <DialogContent className="max-w-md bg-background z-50">
         <DialogHeader>
           <DialogTitle>{isEditMode ? 'Edit Product' : 'Add Product'}</DialogTitle>
         </DialogHeader>

@@ -9,15 +9,18 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useAddExpense, useUpdateRetailEntry } from '../hooks/useQueries';
-import { ExternalBlob, type Expense } from '../backend';
-import { Upload } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useAddRetailEntry, useUpdateRetailEntry } from '../hooks/useQueries';
+import { ExternalBlob, type RetailEntry } from '../backend';
+import { Upload, CalendarIcon } from 'lucide-react';
+import { format } from 'date-fns';
 
 interface RetailEntryDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   entryType: 'income' | 'expense';
-  entry?: Expense | null;
+  entry?: RetailEntry | null;
 }
 
 export default function RetailEntryDialog({ open, onOpenChange, entryType, entry }: RetailEntryDialogProps) {
@@ -25,8 +28,9 @@ export default function RetailEntryDialog({ open, onOpenChange, entryType, entry
   const [amount, setAmount] = useState('');
   const [billImage, setBillImage] = useState<ExternalBlob | null>(null);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
-  const addExpense = useAddExpense();
+  const addRetailEntry = useAddRetailEntry();
   const updateRetailEntry = useUpdateRetailEntry();
 
   const isEditMode = !!entry;
@@ -36,10 +40,13 @@ export default function RetailEntryDialog({ open, onOpenChange, entryType, entry
       setDescription(entry.description);
       setAmount(entry.amount.toString());
       setBillImage(entry.billImage || null);
+      // Convert nanoseconds to milliseconds for Date object
+      setSelectedDate(new Date(Number(entry.date) / 1000000));
     } else {
       setDescription('');
       setAmount('');
       setBillImage(null);
+      setSelectedDate(new Date());
     }
     setUploadProgress(0);
   }, [entry, open]);
@@ -59,18 +66,22 @@ export default function RetailEntryDialog({ open, onOpenChange, entryType, entry
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    const expenseData: Expense = {
+    // Convert JavaScript Date to nanoseconds timestamp
+    const dateInNanoseconds = BigInt(selectedDate.getTime()) * 1000000n;
+
+    const entryData: RetailEntry = {
       description,
       amount: BigInt(amount),
       billImage: billImage || undefined,
       createdAt: entry?.createdAt || BigInt(Date.now()) * 1000000n,
+      date: dateInNanoseconds,
     };
 
     try {
       if (isEditMode && entry) {
-        await updateRetailEntry.mutateAsync({ expenseDescription: entry.description, expense: expenseData });
+        await updateRetailEntry.mutateAsync({ description: entry.description, entry: entryData });
       } else {
-        await addExpense.mutateAsync(expenseData);
+        await addRetailEntry.mutateAsync(entryData);
       }
       onOpenChange(false);
     } catch (error) {
@@ -78,11 +89,11 @@ export default function RetailEntryDialog({ open, onOpenChange, entryType, entry
     }
   };
 
-  const isLoading = addExpense.isPending || updateRetailEntry.isPending;
+  const isLoading = addRetailEntry.isPending || updateRetailEntry.isPending;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md bg-background">
+      <DialogContent className="max-w-md bg-background z-50">
         <DialogHeader>
           <DialogTitle>
             {isEditMode ? `Edit ${entryType === 'income' ? 'Income' : 'Expense'}` : `Add ${entryType === 'income' ? 'Income' : 'Expense'}`}
@@ -109,6 +120,30 @@ export default function RetailEntryDialog({ open, onOpenChange, entryType, entry
               onChange={(e) => setAmount(e.target.value)}
               required
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="date">Date</Label>
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="date"
+                  variant="outline"
+                  className="w-full justify-start text-left font-normal"
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4" />
+                  {format(selectedDate, 'dd MMM yyyy')}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0 bg-background" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(date) => date && setSelectedDate(date)}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
           </div>
 
           <div className="space-y-2">

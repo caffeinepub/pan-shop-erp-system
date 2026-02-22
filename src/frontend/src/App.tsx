@@ -10,8 +10,6 @@ import SupplierDashboardPage from './pages/SupplierDashboardPage';
 import BillingPage from './pages/BillingPage';
 import DepotPage from './pages/DepotPage';
 import PurchaseOrdersPage from './pages/PurchaseOrdersPage';
-import SalesPage from './pages/SalesPage';
-import PaymentsPage from './pages/PaymentsPage';
 import RetailAccountPage from './pages/RetailAccountPage';
 import MonthlyReportPage from './pages/MonthlyReportPage';
 import RemindersPage from './pages/RemindersPage';
@@ -89,18 +87,6 @@ const purchaseOrdersRoute = createRoute({
   component: PurchaseOrdersPage
 });
 
-const salesRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/sales',
-  component: SalesPage
-});
-
-const paymentsRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/payments',
-  component: PaymentsPage
-});
-
 const retailAccountRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/retail-account',
@@ -127,8 +113,6 @@ const routeTree = rootRoute.addChildren([
   billingRoute,
   depotRoute,
   purchaseOrdersRoute,
-  salesRoute,
-  paymentsRoute,
   retailAccountRoute,
   reportsRoute,
   remindersRoute

@@ -1,8 +1,11 @@
 import React, { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { useGetAllPurchaseOrders, useDeletePurchaseOrder } from '../hooks/useQueries';
 import PurchaseOrderDialog from '../components/PurchaseOrderDialog';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { Plus, Edit, Trash2 } from 'lucide-react';
+import type { PurchaseOrder } from '../backend';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,148 +16,186 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Plus, Edit, Trash2 } from 'lucide-react';
-import type { PurchaseOrder } from '../backend';
 
 export default function PurchaseOrdersPage() {
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedOrder, setSelectedOrder] = useState<PurchaseOrder | null>(null);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [orderToDelete, setOrderToDelete] = useState<string | null>(null);
+
   const { data: orders = [], isLoading } = useGetAllPurchaseOrders();
   const deletePurchaseOrder = useDeletePurchaseOrder();
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingOrder, setEditingOrder] = useState<PurchaseOrder | null>(null);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [orderToDelete, setOrderToDelete] = useState<PurchaseOrder | null>(null);
 
   const handleAddOrder = () => {
-    setEditingOrder(null);
+    setSelectedOrder(null);
     setDialogOpen(true);
   };
 
   const handleEditOrder = (order: PurchaseOrder) => {
-    setEditingOrder(order);
+    setSelectedOrder(order);
     setDialogOpen(true);
   };
 
-  const handleDeleteClick = (order: PurchaseOrder) => {
-    setOrderToDelete(order);
+  const handleDeleteClick = (supplierCode: string) => {
+    setOrderToDelete(supplierCode);
     setDeleteDialogOpen(true);
   };
 
   const handleDeleteConfirm = async () => {
     if (orderToDelete) {
-      try {
-        await deletePurchaseOrder.mutateAsync(orderToDelete.supplierCode);
-        setDeleteDialogOpen(false);
-        setOrderToDelete(null);
-      } catch (error) {
-        console.error('Failed to delete purchase order:', error);
-      }
+      await deletePurchaseOrder.mutateAsync(orderToDelete);
+      setDeleteDialogOpen(false);
+      setOrderToDelete(null);
     }
   };
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-full">
-        <div className="text-lg text-muted-foreground">Loading purchase orders...</div>
+      <div className="flex items-center justify-center h-64">
+        <p className="text-muted-foreground">Loading purchase orders...</p>
       </div>
     );
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Purchase</h1>
+        <div>
+          <h1 className="text-3xl font-bold">Purchase Orders</h1>
+          <p className="text-muted-foreground">Manage your purchase orders and track inventory</p>
+        </div>
         <Button onClick={handleAddOrder}>
           <Plus className="h-4 w-4 mr-2" />
-          Create Order
+          New Purchase Order
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
-        {orders.map((order) => (
-          <div key={order.supplierCode} className="border rounded-lg p-6 space-y-4 hover:shadow-md transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="font-semibold text-lg">Supplier: {order.supplierCode}</h3>
-                <div className="flex gap-4 mt-2 text-sm text-muted-foreground">
-                  <span>Ordered: {order.orderedQuantity.toString()}</span>
-                  <span>Received: {order.receivedQuantity.toString()}</span>
-                  <span>Pending: {order.pendingQuantity.toString()}</span>
+      {orders.length === 0 ? (
+        <Card>
+          <CardContent className="flex flex-col items-center justify-center py-12">
+            <p className="text-muted-foreground mb-4">No purchase orders yet</p>
+            <Button onClick={handleAddOrder}>
+              <Plus className="h-4 w-4 mr-2" />
+              Create First Order
+            </Button>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid gap-4">
+          {orders.map((order) => (
+            <Card key={order.supplierCode}>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-lg">Supplier: {order.supplierCode}</CardTitle>
+                  <div className="flex items-center gap-2">
+                    <Button variant="outline" size="sm" onClick={() => handleEditOrder(order)}>
+                      <Edit className="h-4 w-4 mr-1" />
+                      Edit
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleDeleteClick(order.supplierCode)}
+                    >
+                      <Trash2 className="h-4 w-4 mr-1" />
+                      Remove
+                    </Button>
+                  </div>
                 </div>
-              </div>
-              <Badge variant={order.pendingQuantity > 0n ? 'secondary' : 'default'}>
-                {order.pendingQuantity > 0n ? 'Pending' : 'Completed'}
-              </Badge>
-            </div>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="flex gap-4">
+                    <Badge variant="outline">
+                      Ordered: {order.orderedQuantity.toString()}
+                    </Badge>
+                    <Badge variant="outline">
+                      Received: {order.receivedQuantity.toString()}
+                    </Badge>
+                    <Badge variant="outline">
+                      Pending: {order.pendingQuantity.toString()}
+                    </Badge>
+                  </div>
 
-            {order.lineItems.length > 0 && (
-              <div className="space-y-2">
-                <p className="font-medium text-sm">Line Items:</p>
-                <div className="space-y-2">
-                  {order.lineItems.map((item, idx) => (
-                    <div key={idx} className="bg-muted/50 rounded p-3 text-sm">
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <p className="font-medium">{item.productName}</p>
-                          <p className="text-muted-foreground">
-                            Qty: {item.quantity.toString()} × Rate: {item.rate.toString()} = Total: {item.totalAmount.toString()}
-                          </p>
-                        </div>
-                        <div className="text-right text-xs text-muted-foreground">
-                          <p>Wholesale: {item.wholesale.toString()} ({item.wholesalePercentage.toString()}%)</p>
-                          <p>Retail: {item.retail.toString()} ({item.retailPercentage.toString()}%)</p>
-                        </div>
+                  {order.lineItems.length > 0 && (
+                    <div className="space-y-2">
+                      <h4 className="font-semibold text-sm">Line Items:</h4>
+                      <div className="space-y-2">
+                        {order.lineItems.map((item, index) => (
+                          <div key={index} className="border rounded-lg p-3 space-y-2">
+                            <div className="flex items-center justify-between">
+                              <span className="font-medium">{item.productName}</span>
+                              <span className="text-sm text-muted-foreground">
+                                Qty: {item.quantity.toString()}
+                              </span>
+                            </div>
+                            <div className="grid grid-cols-2 gap-2 text-sm">
+                              <div>
+                                <span className="text-muted-foreground">Buying Price: </span>
+                                <span className="font-medium">₹{item.rate.toString()}</span>
+                              </div>
+                              <div>
+                                <span className="text-muted-foreground">Total: </span>
+                                <span className="font-medium">₹{item.totalAmount.toString()}</span>
+                              </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4 pt-2 border-t">
+                              <div className="space-y-1">
+                                <div className="text-xs font-semibold text-primary">Wholesale</div>
+                                <div className="text-xs space-y-0.5">
+                                  <div>
+                                    <span className="text-muted-foreground">Margin: </span>
+                                    <span>₹{item.wholesaleMarginAmount.toFixed(2)} ({item.wholesalePercentage.toString()}%)</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-muted-foreground">Price: </span>
+                                    <span className="font-medium">₹{item.wholesaleAmount.toString()}</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="space-y-1">
+                                <div className="text-xs font-semibold text-secondary">Retail</div>
+                                <div className="text-xs space-y-0.5">
+                                  <div>
+                                    <span className="text-muted-foreground">Margin: </span>
+                                    <span>₹{item.retailMarginAmount.toFixed(2)} ({item.retailPercentage.toString()}%)</span>
+                                  </div>
+                                  <div>
+                                    <span className="text-muted-foreground">Price: </span>
+                                    <span className="font-medium">₹{item.retailPrice.toString()}</span>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     </div>
-                  ))}
+                  )}
                 </div>
-              </div>
-            )}
-
-            <div className="flex gap-2 pt-2">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => handleEditOrder(order)}
-                className="flex-1"
-              >
-                <Edit className="h-4 w-4 mr-1" />
-                Edit
-              </Button>
-              <Button
-                variant="destructive"
-                size="sm"
-                onClick={() => handleDeleteClick(order)}
-                className="flex-1"
-              >
-                <Trash2 className="h-4 w-4 mr-1" />
-                Remove
-              </Button>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {orders.length === 0 && (
-        <div className="text-center py-12 text-muted-foreground">
-          No purchase orders yet. Create your first order!
+              </CardContent>
+            </Card>
+          ))}
         </div>
       )}
 
-      <PurchaseOrderDialog open={dialogOpen} onOpenChange={setDialogOpen} purchaseOrder={editingOrder} />
+      <PurchaseOrderDialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+        purchaseOrder={selectedOrder}
+      />
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <AlertDialogContent className="bg-background">
+        <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Are you sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently delete the purchase order for supplier "{orderToDelete?.supplierCode}". This action cannot be undone.
+              This will permanently delete this purchase order. This action cannot be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={handleDeleteConfirm} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-              {deletePurchaseOrder.isPending ? 'Deleting...' : 'Delete'}
-            </AlertDialogAction>
+            <AlertDialogAction onClick={handleDeleteConfirm}>Delete</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

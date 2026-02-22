@@ -32,7 +32,7 @@ export default function ProfileSetupDialog({ open }: ProfileSetupDialogProps) {
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent className="max-w-md bg-background" onInteractOutside={(e) => e.preventDefault()}>
+      <DialogContent className="max-w-md bg-background z-50" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle>Welcome! Set up your profile</DialogTitle>
           <DialogDescription>Please provide your name and role to get started.</DialogDescription>

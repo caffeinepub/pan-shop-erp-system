@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
 import { Label } from '../components/ui/label';
 import { Input } from '../components/ui/input';
-import { useGetAllPurchaseOrders, useGetAllPayments } from '../hooks/useQueries';
-import { Bell, AlertCircle } from 'lucide-react';
+import { useGetAllPurchaseOrders, useGetAllBillings } from '../hooks/useQueries';
+import { Bell, AlertCircle, DollarSign } from 'lucide-react';
 
 export default function RemindersPage() {
   const [reminderDay, setReminderDay] = useState(() => {
@@ -11,7 +11,7 @@ export default function RemindersPage() {
   });
 
   const { data: purchaseOrders = [] } = useGetAllPurchaseOrders();
-  const { data: payments = [] } = useGetAllPayments();
+  const { data: billings = [] } = useGetAllBillings();
 
   useEffect(() => {
     localStorage.setItem('reminderDay', reminderDay);
@@ -21,6 +21,8 @@ export default function RemindersPage() {
   const isReminderDay = currentDay.toString() === reminderDay;
 
   const pendingOrders = purchaseOrders.filter(po => Number(po.pendingQuantity) > 0);
+  const pendingPayments = billings.filter(billing => billing.pendingAmount > 0);
+  const totalPendingAmount = pendingPayments.reduce((sum, billing) => sum + billing.pendingAmount, 0);
 
   return (
     <div className="space-y-6">
@@ -100,12 +102,39 @@ export default function RemindersPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Payment Summary</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <DollarSign className="h-5 w-5 text-red-600" />
+            Pending Payments
+          </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">
-            Total payments recorded: {payments.length}
-          </p>
+          {pendingPayments.length === 0 ? (
+            <p className="text-muted-foreground text-center py-4">
+              No pending payments. All bills are settled!
+            </p>
+          ) : (
+            <div className="space-y-3">
+              <div className="p-3 bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800 rounded-lg">
+                <p className="font-semibold text-red-700 dark:text-red-300">
+                  Total Pending Amount: ₹{totalPendingAmount.toFixed(2)}
+                </p>
+                <p className="text-sm text-red-600 dark:text-red-400">
+                  {pendingPayments.length} customer{pendingPayments.length > 1 ? 's' : ''} with pending payments
+                </p>
+              </div>
+              {pendingPayments.map((billing, idx) => (
+                <div key={idx} className="flex items-center justify-between p-3 border rounded-lg">
+                  <div>
+                    <p className="font-medium">Customer: {billing.customerCode}</p>
+                    <p className="text-sm text-muted-foreground">
+                      Pending: ₹{billing.pendingAmount.toFixed(2)}
+                    </p>
+                  </div>
+                  <span className="text-red-600 font-semibold">Payment Due</span>
+                </div>
+              ))}
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

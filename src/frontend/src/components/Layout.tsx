@@ -11,7 +11,6 @@ import {
   FileText, 
   Warehouse, 
   ShoppingCart, 
-  DollarSign, 
   Store, 
   BarChart3, 
   Bell,
@@ -41,8 +40,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     { to: '/billing', icon: FileText, label: 'Billing' },
     { to: '/depot', icon: Warehouse, label: 'Depot' },
     { to: '/purchase-orders', icon: ShoppingCart, label: 'Purchase' },
-    { to: '/sales', icon: DollarSign, label: 'Sales' },
-    { to: '/payments', icon: DollarSign, label: 'Payments' },
     { to: '/retail-account', icon: Store, label: 'Retail Account' },
     { to: '/reports', icon: BarChart3, label: 'Reports' },
     { to: '/reminders', icon: Bell, label: 'Reminders' }

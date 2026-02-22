@@ -28,10 +28,12 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
       quantity: 0n,
       rate: 0n,
       totalAmount: 0n,
-      wholesale: 0n,
+      wholesaleAmount: 0n,
       wholesalePercentage: 0n,
-      retail: 0n,
+      wholesaleMarginAmount: 0,
+      retailPrice: 0n,
       retailPercentage: 0n,
+      retailMarginAmount: 0,
     },
   ]);
 
@@ -50,10 +52,12 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
           quantity: 0n,
           rate: 0n,
           totalAmount: 0n,
-          wholesale: 0n,
+          wholesaleAmount: 0n,
           wholesalePercentage: 0n,
-          retail: 0n,
+          wholesaleMarginAmount: 0,
+          retailPrice: 0n,
           retailPercentage: 0n,
+          retailMarginAmount: 0,
         },
       ]);
     } else {
@@ -64,10 +68,12 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
           quantity: 0n,
           rate: 0n,
           totalAmount: 0n,
-          wholesale: 0n,
+          wholesaleAmount: 0n,
           wholesalePercentage: 0n,
-          retail: 0n,
+          wholesaleMarginAmount: 0,
+          retailPrice: 0n,
           retailPercentage: 0n,
+          retailMarginAmount: 0,
         },
       ]);
     }
@@ -81,10 +87,12 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
         quantity: 0n,
         rate: 0n,
         totalAmount: 0n,
-        wholesale: 0n,
+        wholesaleAmount: 0n,
         wholesalePercentage: 0n,
-        retail: 0n,
+        wholesaleMarginAmount: 0,
+        retailPrice: 0n,
         retailPercentage: 0n,
+        retailMarginAmount: 0,
       },
     ]);
   };
@@ -101,41 +109,81 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
 
     if (field === 'productName') {
       item.productName = value;
-    } else if (field === 'quantity' || field === 'rate') {
+    } else if (field === 'quantity') {
       const numValue = BigInt(value || '0');
-      item[field] = numValue;
+      item.quantity = numValue;
       item.totalAmount = item.quantity * item.rate;
-    } else if (field === 'wholesale') {
-      const wholesaleValue = BigInt(value || '0');
-      item.wholesale = wholesaleValue;
-      if (item.rate > 0n) {
-        item.wholesalePercentage = (wholesaleValue * 100n) / item.rate;
-        item.retail = item.rate - wholesaleValue;
-        item.retailPercentage = (item.retail * 100n) / item.rate;
+    } else if (field === 'rate') {
+      const rateValue = BigInt(value || '0');
+      item.rate = rateValue;
+      item.totalAmount = item.quantity * item.rate;
+
+      // Recalculate wholesale based on existing margin amount
+      if (rateValue > 0n && item.wholesaleMarginAmount > 0) {
+        const marginBigInt = BigInt(Math.round(item.wholesaleMarginAmount));
+        item.wholesaleAmount = rateValue + marginBigInt;
+        item.wholesalePercentage = BigInt(Math.round((item.wholesaleMarginAmount / Number(rateValue)) * 100));
       }
-    } else if (field === 'retail') {
-      const retailValue = BigInt(value || '0');
-      item.retail = retailValue;
+
+      // Recalculate retail based on existing margin amount
+      if (rateValue > 0n && item.retailMarginAmount > 0) {
+        const marginBigInt = BigInt(Math.round(item.retailMarginAmount));
+        item.retailPrice = rateValue + marginBigInt;
+        item.retailPercentage = BigInt(Math.round((item.retailMarginAmount / Number(rateValue)) * 100));
+      }
+    } else if (field === 'wholesaleMarginAmount') {
+      const marginValue = parseFloat(value || '0');
+      item.wholesaleMarginAmount = marginValue;
+      
       if (item.rate > 0n) {
-        item.retailPercentage = (retailValue * 100n) / item.rate;
-        item.wholesale = item.rate - retailValue;
-        item.wholesalePercentage = (item.wholesale * 100n) / item.rate;
+        const marginBigInt = BigInt(Math.round(marginValue));
+        item.wholesaleAmount = item.rate + marginBigInt;
+        item.wholesalePercentage = BigInt(Math.round((marginValue / Number(item.rate)) * 100));
       }
     } else if (field === 'wholesalePercentage') {
       const percentValue = BigInt(value || '0');
       item.wholesalePercentage = percentValue;
+      
       if (item.rate > 0n) {
-        item.wholesale = (item.rate * percentValue) / 100n;
-        item.retail = item.rate - item.wholesale;
-        item.retailPercentage = (item.retail * 100n) / item.rate;
+        item.wholesaleMarginAmount = (Number(item.rate) * Number(percentValue)) / 100;
+        const marginBigInt = BigInt(Math.round(item.wholesaleMarginAmount));
+        item.wholesaleAmount = item.rate + marginBigInt;
+      }
+    } else if (field === 'wholesaleAmount') {
+      const wholesaleValue = BigInt(value || '0');
+      item.wholesaleAmount = wholesaleValue;
+      
+      if (item.rate > 0n) {
+        const marginBigInt = wholesaleValue - item.rate;
+        item.wholesaleMarginAmount = Number(marginBigInt);
+        item.wholesalePercentage = BigInt(Math.round((Number(marginBigInt) / Number(item.rate)) * 100));
+      }
+    } else if (field === 'retailMarginAmount') {
+      const marginValue = parseFloat(value || '0');
+      item.retailMarginAmount = marginValue;
+      
+      if (item.rate > 0n) {
+        const marginBigInt = BigInt(Math.round(marginValue));
+        item.retailPrice = item.rate + marginBigInt;
+        item.retailPercentage = BigInt(Math.round((marginValue / Number(item.rate)) * 100));
       }
     } else if (field === 'retailPercentage') {
       const percentValue = BigInt(value || '0');
       item.retailPercentage = percentValue;
+      
       if (item.rate > 0n) {
-        item.retail = (item.rate * percentValue) / 100n;
-        item.wholesale = item.rate - item.retail;
-        item.wholesalePercentage = (item.wholesale * 100n) / item.rate;
+        item.retailMarginAmount = (Number(item.rate) * Number(percentValue)) / 100;
+        const marginBigInt = BigInt(Math.round(item.retailMarginAmount));
+        item.retailPrice = item.rate + marginBigInt;
+      }
+    } else if (field === 'retailPrice') {
+      const retailValue = BigInt(value || '0');
+      item.retailPrice = retailValue;
+      
+      if (item.rate > 0n) {
+        const marginBigInt = retailValue - item.rate;
+        item.retailMarginAmount = Number(marginBigInt);
+        item.retailPercentage = BigInt(Math.round((Number(marginBigInt) / Number(item.rate)) * 100));
       }
     }
 
@@ -174,7 +222,7 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-background">
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-background z-50">
         <DialogHeader>
           <DialogTitle>{isEditMode ? 'Edit Purchase Order' : 'Create Purchase Order'}</DialogTitle>
         </DialogHeader>
@@ -237,7 +285,7 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label>Rate</Label>
+                    <Label>Buying Price (Rate)</Label>
                     <Input
                       type="number"
                       value={item.rate.toString()}
@@ -246,46 +294,79 @@ export default function PurchaseOrderDialog({ open, onOpenChange, purchaseOrder 
                     />
                   </div>
                 </div>
-                <div className="grid grid-cols-4 gap-3">
-                  <div className="space-y-1">
-                    <Label>Wholesale</Label>
-                    <Input
-                      type="number"
-                      value={item.wholesale.toString()}
-                      onChange={(e) => handleLineItemChange(index, 'wholesale', e.target.value)}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label>Wholesale %</Label>
-                    <Input
-                      type="number"
-                      value={item.wholesalePercentage.toString()}
-                      onChange={(e) => handleLineItemChange(index, 'wholesalePercentage', e.target.value)}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label>Retail</Label>
-                    <Input
-                      type="number"
-                      value={item.retail.toString()}
-                      onChange={(e) => handleLineItemChange(index, 'retail', e.target.value)}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <Label>Retail %</Label>
-                    <Input
-                      type="number"
-                      value={item.retailPercentage.toString()}
-                      onChange={(e) => handleLineItemChange(index, 'retailPercentage', e.target.value)}
-                      placeholder="0"
-                    />
+                
+                {/* Wholesale Pricing Section */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-semibold text-primary">Wholesale Pricing</Label>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <Label className="text-xs">Margin Amount (₹)</Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        value={item.wholesaleMarginAmount.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'wholesaleMarginAmount', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Margin %</Label>
+                      <Input
+                        type="number"
+                        value={item.wholesalePercentage.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'wholesalePercentage', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Wholesale Price</Label>
+                      <Input
+                        type="number"
+                        value={item.wholesaleAmount.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'wholesaleAmount', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
                   </div>
                 </div>
-                <div className="text-sm text-muted-foreground">
-                  Total: {item.totalAmount.toString()}
+
+                {/* Retail Pricing Section */}
+                <div className="space-y-2">
+                  <Label className="text-sm font-semibold text-secondary">Retail Pricing</Label>
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <Label className="text-xs">Margin Amount (₹)</Label>
+                      <Input
+                        type="number"
+                        step="0.01"
+                        value={item.retailMarginAmount.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'retailMarginAmount', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Margin %</Label>
+                      <Input
+                        type="number"
+                        value={item.retailPercentage.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'retailPercentage', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <Label className="text-xs">Retail Price</Label>
+                      <Input
+                        type="number"
+                        value={item.retailPrice.toString()}
+                        onChange={(e) => handleLineItemChange(index, 'retailPrice', e.target.value)}
+                        placeholder="0"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="text-sm text-muted-foreground pt-2 border-t">
+                  Total Amount: ₹{item.totalAmount.toString()}
                 </div>
               </div>
             ))}

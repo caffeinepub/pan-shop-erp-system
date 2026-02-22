@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from '../components/ui/card';
-import { useGetAllCustomers, useGetAllSuppliers, useGetAllPurchaseOrders, useGetAllBillings, useGetAllExpenses } from '../hooks/useQueries';
+import { useGetAllCustomers, useGetAllSuppliers, useGetAllPurchaseOrders, useGetAllBillings, useGetAllRetailEntries } from '../hooks/useQueries';
 import { Users, Truck, ShoppingCart, DollarSign, TrendingUp, TrendingDown } from 'lucide-react';
 import { useMemo } from 'react';
 
@@ -8,11 +8,13 @@ export default function DashboardPage() {
   const { data: suppliers = [] } = useGetAllSuppliers();
   const { data: purchaseOrders = [] } = useGetAllPurchaseOrders();
   const { data: billings = [] } = useGetAllBillings();
-  const { data: expenses = [] } = useGetAllExpenses();
+  const { data: retailEntries = [] } = useGetAllRetailEntries();
 
   const stats = useMemo(() => {
     const totalSales = billings.reduce((sum, billing) => sum + Number(billing.totalAmount), 0);
-    const totalExpenses = expenses.reduce((sum, exp) => sum + Number(exp.amount), 0);
+    const totalExpenses = retailEntries
+      .filter((entry) => !entry.description.toLowerCase().includes('income'))
+      .reduce((sum, entry) => sum + Number(entry.amount), 0);
     const pendingOrders = purchaseOrders.filter(po => Number(po.pendingQuantity) > 0).length;
 
     return {
@@ -23,7 +25,7 @@ export default function DashboardPage() {
       totalExpenses,
       netProfit: totalSales - totalExpenses
     };
-  }, [customers, suppliers, purchaseOrders, billings, expenses]);
+  }, [customers, suppliers, purchaseOrders, billings, retailEntries]);
 
   const statCards = [
     { title: 'Total Customers', value: stats.customers, icon: Users, color: 'text-blue-600' },
@@ -73,10 +75,10 @@ export default function DashboardPage() {
               <h3 className="font-semibold">Purchase Orders</h3>
               <p className="text-sm text-muted-foreground">Create new orders</p>
             </a>
-            <a href="/sales" className="p-4 border rounded-lg hover:bg-accent transition-colors">
+            <a href="/billing" className="p-4 border rounded-lg hover:bg-accent transition-colors">
               <DollarSign className="h-6 w-6 mb-2 text-primary" />
-              <h3 className="font-semibold">Record Sales</h3>
-              <p className="text-sm text-muted-foreground">Add new sales</p>
+              <h3 className="font-semibold">Create Billing</h3>
+              <p className="text-sm text-muted-foreground">Generate invoices</p>
             </a>
             <a href="/reports" className="p-4 border rounded-lg hover:bg-accent transition-colors">
               <TrendingUp className="h-6 w-6 mb-2 text-primary" />

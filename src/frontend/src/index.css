@@ -24,6 +24,7 @@
     --input: oklch(88% 0.01 250);
     --ring: oklch(55% 0.18 250);
     --radius: 0.5rem;
+    --dialog-overlay: oklch(96% 0.005 250);
   }
 
   .dark {
@@ -46,6 +47,7 @@
     --border: oklch(30% 0.02 250);
     --input: oklch(30% 0.02 250);
     --ring: oklch(65% 0.18 250);
+    --dialog-overlay: oklch(20% 0.02 250);
   }
 }
 
@@ -66,5 +68,12 @@
   }
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
+  }
+}
+
+@layer components {
+  [data-radix-dialog-overlay] {
+    background-color: var(--dialog-overlay) !important;
+    opacity: 0.98 !important;
   }
 }

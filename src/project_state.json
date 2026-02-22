@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 7,
-  "summary": "ERP system for wholesale and retail pan shop with accounting features similar to Vyapar app, including company/customer/supplier management, purchase and sales tracking with estimate generation, inventory management with central depot, dual pricing (wholesale/retail), automatic profit calculations with alerts, payment tracking, monthly closing reports, and retail account module for daily income/expenses",
+  "projectStateVersion": 15,
+  "summary": "ERP system for wholesale and retail pan shop with accounting features similar to Vyapar app, including company/customer/supplier management, purchase tracking from manufacturers/distributors with estimate generation, inventory management with central depot, dual pricing (wholesale/retail), automatic profit calculations with alerts, payment tracking in billing with automatic pending amount carryforward, monthly closing reports, retail account module for daily income/expenses, and thermal printer support (58mm Bluetooth with PDF download)",
   "architectural_notes": [
     "ERP system with Vyapar-like accounting features for wholesale/retail pan shop",
     "Central depot model with admin control for inventory distribution",
@@ -15,7 +15,7 @@
     "1+ year data retention requirement"
   ],
   "known_issues": [],
-  "isFixRequest": true,
+  "isFixRequest": false,
   "existing_features": [
     {
       "id": "feature-create-company-details-management-module-to-store-and-manage-company-name-full-address-phone-number-and-designated-contact-person-this-information-must-be-accessible-across-the-software-for-company-identification",
@@ -272,6 +272,182 @@
         "REQ-42"
       ],
       "version": 1
+    },
+    {
+      "id": "feature-replace-the-dark-dialog-backdrop-overlay-with-a-solid-light-white-backdrop-overlay-across-all-dialog-components-when-any-dialog-opens-add-edit-create-forms-apply-a-fully-opaque-light-colored-background-white-or-very-light-gray-with-95-100-opacity-that-completely-hides-the-underlying-page-content-without-creating-a-dark-mode-effect-apply-this-to-all-dialogs-customerformdialog-supplierformdialog-billingformdialog-purchaseorderdialog-addproductdialog-paymentdialog-retailentrydialog-and-profilesetupdialog",
+      "title": "Replace the dark dialog backdrop overlay with a solid light/white backdrop overlay across all dialog components. When any dialog opens (Add, Edit, Create forms), apply a fully opaque light-colored background (white or very light gray with 95-100% opacity) that completely hides the underlying page content without creating a dark mode effect. Apply this to all dialogs: CustomerFormDialog, SupplierFormDialog, BillingFormDialog, PurchaseOrderDialog, AddProductDialog, PaymentDialog, RetailEntryDialog, and ProfileSetupDialog.",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-adjust-z-index-layering-and-dialog-positioning-to-ensure-proper-visual-hierarchy-dialog-content-must-appear-clearly-above-the-light-backdrop-overlay-with-no-visual-mixing-or-overlap-between-dialog-elements-and-background-content-ensure-proper-focus-management-so-users-cannot-interact-with-background-elements-when-a-dialog-is-open",
+      "title": "Adjust z-index layering and dialog positioning to ensure proper visual hierarchy. Dialog content must appear clearly above the light backdrop overlay, with no visual mixing or overlap between dialog elements and background content. Ensure proper focus management so users cannot interact with background elements when a dialog is open.",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-sales-module-completely-from-the-application-delete-salespage-tsx-and-saledialog-tsx-from-frontend-src-pages-and-frontend-src-components-remove-the-sales-route-from-app-tsx-routing-configuration-remove-the-sales-navigation-menu-item-from-layout-tsx-horizontal-menu-bar",
+      "title": "Remove the Sales module completely from the application. Delete SalesPage.tsx and SaleDialog.tsx from frontend/src/pages and frontend/src/components. Remove the '/sales' route from App.tsx routing configuration. Remove the 'Sales' navigation menu item from Layout.tsx horizontal menu bar.",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-payments-module-completely-from-the-application-delete-paymentspage-tsx-from-frontend-src-pages-and-paymentdialog-tsx-from-frontend-src-components-remove-the-payments-route-from-app-tsx-routing-configuration-remove-the-payments-navigation-menu-item-from-layout-tsx-horizontal-menu-bar",
+      "title": "Remove the Payments module completely from the application. Delete PaymentsPage.tsx from frontend/src/pages and PaymentDialog.tsx from frontend/src/components. Remove the '/payments' route from App.tsx routing configuration. Remove the 'Payments' navigation menu item from Layout.tsx horizontal menu bar.",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-billingformdialog-tsx-to-include-payment-tracking-fields-add-input-field-for-paid-amount-that-allows-users-to-enter-the-amount-customer-paid-display-calculated-fields-for-previous-balance-auto-fetched-from-backend-current-bill-total-grand-total-previous-balance-current-bill-and-pending-amount-grand-total-paid-amount-all-calculations-should-update-in-real-time-as-user-enters-paid-amount",
+      "title": "Update BillingFormDialog.tsx to include payment tracking fields. Add input field for 'Paid Amount' that allows users to enter the amount customer paid. Display calculated fields for 'Previous Balance' (auto-fetched from backend), 'Current Bill Total', 'Grand Total' (Previous Balance + Current Bill), and 'Pending Amount' (Grand Total - Paid Amount). All calculations should update in real-time as user enters paid amount.",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-billingpage-tsx-to-display-payment-status-for-each-billing-record-show-previous-balance-grand-total-paid-amount-and-pending-amount-in-each-billing-card-add-visual-indicators-badges-or-color-coding-to-highlight-bills-with-pending-amounts-e-g-red-badge-for-pending-green-badge-for-fully-paid",
+      "title": "Update BillingPage.tsx to display payment status for each billing record. Show Previous Balance, Grand Total, Paid Amount, and Pending Amount in each billing card. Add visual indicators (badges or color coding) to highlight bills with pending amounts (e.g., red badge for pending, green badge for fully paid).",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-new-thermalprintpreview-tsx-component-that-formats-billing-invoice-data-for-58mm-thermal-printer-layout-include-company-details-at-top-customer-information-line-items-with-product-name-and-amounts-subtotal-previous-balance-grand-total-paid-amount-pending-amount-and-footer-use-monospace-font-and-appropriate-width-constraints-approximately-32-characters-per-line-for-58mm-format",
+      "title": "Create a new ThermalPrintPreview.tsx component that formats billing invoice data for 58mm thermal printer layout. Include company details at top, customer information, line items with product name and amounts, subtotal, previous balance, grand total, paid amount, pending amount, and footer. Use monospace font and appropriate width constraints (approximately 32 characters per line for 58mm format).",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-print-functionality-to-billingpage-tsx-and-billingformdialog-tsx-add-a-print-button-that-opens-the-thermalprintpreview-component-in-a-new-dialog-or-modal-implement-browser-print-dialog-integration-that-allows-users-to-send-the-formatted-receipt-to-a-bluetooth-thermal-printer-or-any-connected-printer",
+      "title": "Add print functionality to BillingPage.tsx and BillingFormDialog.tsx. Add a 'Print' button that opens the ThermalPrintPreview component in a new dialog or modal. Implement browser print dialog integration that allows users to send the formatted receipt to a Bluetooth thermal printer or any connected printer.",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pdf-download-functionality-for-thermal-receipts-add-a-download-pdf-button-in-the-thermalprintpreview-component-that-generates-a-pdf-version-of-the-thermal-receipt-with-the-same-58mm-formatting-use-a-pdf-generation-library-compatible-with-react-e-g-html2pdf-or-jspdf-to-convert-the-thermal-receipt-layout-to-downloadable-pdf-format",
+      "title": "Implement PDF download functionality for thermal receipts. Add a 'Download PDF' button in the ThermalPrintPreview component that generates a PDF version of the thermal receipt with the same 58mm formatting. Use a PDF generation library compatible with React (e.g., html2pdf or jsPDF) to convert the thermal receipt layout to downloadable PDF format.",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-usequeries-ts-to-remove-all-payment-related-react-query-hooks-usepayments-useaddpayment-useupdatepayment-usedeletepayment-clean-up-any-imports-or-references-to-payment-queries-throughout-the-frontend-codebase",
+      "title": "Update useQueries.ts to remove all payment-related React Query hooks (usePayments, useAddPayment, useUpdatePayment, useDeletePayment). Clean up any imports or references to payment queries throughout the frontend codebase.",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-dashboardpage-tsx-to-remove-or-update-sales-and-payments-statistics-cards-remove-the-total-sales-and-pending-payments-cards-if-they-reference-the-deleted-sales-payments-modules-if-sales-statistics-are-still-needed-update-the-card-to-fetch-data-from-billing-records-instead-sum-of-all-billing-totals",
+      "title": "Update DashboardPage.tsx to remove or update sales and payments statistics cards. Remove the 'Total Sales' and 'Pending Payments' cards if they reference the deleted Sales/Payments modules. If sales statistics are still needed, update the card to fetch data from billing records instead (sum of all billing totals).",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-purchaseorderdialog-tsx-to-add-input-fields-for-wholesale-margin-amount-and-retail-margin-amount-display-these-fields-alongside-the-existing-wholesale-percentage-amount-and-retail-percentage-price-fields-in-each-line-item-row",
+      "title": "Update PurchaseOrderDialog.tsx to add input fields for wholesale margin amount and retail margin amount. Display these fields alongside the existing wholesale percentage/amount and retail percentage/price fields in each line item row.",
+      "reqIds": [
+        "REQ-58"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-bidirectional-wholesale-pricing-calculation-logic-in-purchaseorderdialog-tsx-when-buying-price-rate-and-wholesale-margin-amount-are-entered-automatically-calculate-wholesale-price-rate-margin-and-wholesale-percentage-margin-rate-100-when-buying-price-and-wholesale-percentage-are-entered-automatically-calculate-wholesale-margin-amount-rate-percentage-100-and-wholesale-price-rate-margin-all-fields-update-in-real-time-as-user-types",
+      "title": "Implement bidirectional wholesale pricing calculation logic in PurchaseOrderDialog.tsx. When buying price (rate) and wholesale margin amount are entered, automatically calculate wholesale price (rate + margin) and wholesale percentage ((margin / rate) * 100). When buying price and wholesale percentage are entered, automatically calculate wholesale margin amount ((rate * percentage) / 100) and wholesale price (rate + margin). All fields update in real-time as user types.",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-bidirectional-retail-pricing-calculation-logic-in-purchaseorderdialog-tsx-when-buying-price-rate-and-retail-margin-amount-are-entered-automatically-calculate-retail-price-rate-margin-and-retail-percentage-margin-rate-100-when-buying-price-and-retail-percentage-are-entered-automatically-calculate-retail-margin-amount-rate-percentage-100-and-retail-price-rate-margin-all-fields-update-in-real-time-as-user-types",
+      "title": "Implement bidirectional retail pricing calculation logic in PurchaseOrderDialog.tsx. When buying price (rate) and retail margin amount are entered, automatically calculate retail price (rate + margin) and retail percentage ((margin / rate) * 100). When buying price and retail percentage are entered, automatically calculate retail margin amount ((rate * percentage) / 100) and retail price (rate + margin). All fields update in real-time as user types.",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-or-replace-the-existing-reciprocal-calculation-logic-between-wholesale-and-retail-prices-in-purchaseorderdialog-tsx-the-new-margin-based-calculation-system-should-treat-wholesale-and-retail-as-independent-calculations-both-based-on-the-buying-price-rate-not-reciprocally-dependent-on-each-other",
+      "title": "Remove or replace the existing reciprocal calculation logic between wholesale and retail prices in PurchaseOrderDialog.tsx. The new margin-based calculation system should treat wholesale and retail as independent calculations both based on the buying price (rate), not reciprocally dependent on each other.",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-buying-price-rate-field-serves-as-the-foundation-for-all-pricing-calculations-in-purchaseorderdialog-tsx-when-the-rate-field-changes-automatically-recalculate-both-wholesale-margin-percentage-price-and-retail-margin-percentage-price-fields-based-on-their-previously-entered-margin-amounts-or-percentages",
+      "title": "Ensure the buying price (rate) field serves as the foundation for all pricing calculations in PurchaseOrderDialog.tsx. When the rate field changes, automatically recalculate both wholesale (margin, percentage, price) and retail (margin, percentage, price) fields based on their previously entered margin amounts or percentages.",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-usecreatepurchaseorder-and-useupdatepurchaseorder-hooks-in-usequeries-ts-to-include-the-new-wholesalemarginamount-and-retailmarginamount-fields-when-submitting-purchase-order-data-to-the-backend",
+      "title": "Update useCreatePurchaseOrder and useUpdatePurchaseOrder hooks in useQueries.ts to include the new wholesaleMarginAmount and retailMarginAmount fields when submitting purchase order data to the backend.",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-retailentrydialog-tsx-to-include-a-date-picker-input-field-that-auto-populates-with-today-s-date-by-default-users-must-be-able-to-change-the-date-before-saving-the-entry-when-editing-an-existing-entry-pre-populate-the-date-picker-with-the-entry-s-saved-date",
+      "title": "Update RetailEntryDialog.tsx to include a date picker input field that auto-populates with today's date by default. Users must be able to change the date before saving the entry. When editing an existing entry, pre-populate the date picker with the entry's saved date.",
+      "reqIds": [
+        "REQ-65"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-useaddretailentry-and-useupdateretailentry-hooks-in-usequeries-ts-to-include-the-date-field-converted-to-nanosecond-timestamp-when-submitting-retail-entry-data-to-the-backend",
+      "title": "Update useAddRetailEntry and useUpdateRetailEntry hooks in useQueries.ts to include the date field (converted to nanosecond timestamp) when submitting retail entry data to the backend.",
+      "reqIds": [
+        "REQ-66"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-date-range-filter-controls-to-retailaccountpage-tsx-with-two-date-picker-inputs-labeled-from-and-to-positioned-at-the-top-of-the-page-above-the-income-and-expense-tabs-both-date-pickers-should-default-to-show-all-entries-no-date-restriction-when-the-page-loads",
+      "title": "Add date range filter controls to RetailAccountPage.tsx with two date picker inputs labeled 'From' and 'To' positioned at the top of the page above the income and expense tabs. Both date pickers should default to show all entries (no date restriction) when the page loads.",
+      "reqIds": [
+        "REQ-67"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-client-side-date-range-filtering-logic-in-retailaccountpage-tsx-that-filters-both-income-and-expense-entries-based-on-the-selected-from-and-to-dates-when-either-date-picker-changes-automatically-filter-the-displayed-entries-to-show-only-those-falling-within-the-selected-date-range-inclusive",
+      "title": "Implement client-side date range filtering logic in RetailAccountPage.tsx that filters both income and expense entries based on the selected 'From' and 'To' dates. When either date picker changes, automatically filter the displayed entries to show only those falling within the selected date range (inclusive).",
+      "reqIds": [
+        "REQ-68"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-retailaccountpage-tsx-to-display-the-date-alongside-each-income-and-expense-entry-in-the-list-format-the-date-in-a-readable-format-e-g-dd-mmm-yyyy-or-mm-dd-yyyy-entries-should-be-displayed-in-chronological-order-most-recent-first-within-each-tab",
+      "title": "Update RetailAccountPage.tsx to display the date alongside each income and expense entry in the list. Format the date in a readable format (e.g., 'DD MMM YYYY' or 'MM/DD/YYYY'). Entries should be displayed in chronological order (most recent first) within each tab.",
+      "reqIds": [
+        "REQ-69"
+      ],
+      "version": 1
     }
   ],
   "new_feature_requests": [
@@ -502,6 +678,84 @@
       "summary": "Implement backend update operations for all modules. Add update methods in main.mo for: updateCustomer, updateSupplier, updatePurchaseOrder, updateProduct (depot), updateBilling, updatePayment, and updateRetailEntry. Each update method must verify the resource exists, validate the new data, and update the respective HashMap storage while preserving the original ID and creation timestamp.",
       "reqIds": [
         "REQ-40"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-55",
+      "summary": "Remove Sales and Payment modules completely from the application including navigation menu items, routes, and all related components",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-56",
+      "summary": "Implement payment tracking within billing invoices. Add payment amount field to billing form. When customer pays partial amount (e.g., ₹80 on ₹100 bill), calculate pending amount (₹20) and automatically carry forward to next bill, displaying as 'Previous Balance + New Amount'",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-57",
+      "summary": "Add thermal printer support for 58mm Bluetooth printer with print preview. Implement print functionality that formats billing invoices for 58mm thermal receipt format with Bluetooth printer compatibility and downloadable PDF option",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-60",
+      "summary": "Remove backend payment-related methods from main.mo. Delete or comment out addPayment, getPayments, updatePayment, and deletePayment methods. Remove the payments HashMap storage if it exists.",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-61",
+      "summary": "Update the Billing data model in backend main.mo to include payment tracking fields: paidAmount (Float), pendingAmount (Float), and previousBalance (Float). When a billing record is created, calculate pendingAmount as totalAmount minus paidAmount.",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-62",
+      "summary": "Implement automatic previous balance retrieval in the backend. Add a method getCustomerPendingBalance(customerId: Text) that sums all pendingAmount values from previous billing records for that customer. When creating a new billing record, automatically populate previousBalance with this value.",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-63",
+      "summary": "Enhanced Purchase module pricing: implement margin-based bidirectional calculation system where buying price (rate) is the foundation. For wholesale: entering margin amount auto-calculates percentage and wholesale price, or entering percentage auto-calculates margin amount and wholesale price. For retail: same bidirectional logic with margin amount/percentage/retail price. All fields update automatically in real-time.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-64",
+      "summary": "Update the Purchase line items data model in backend main.mo to add margin fields. For each line item, add wholesaleMarginAmount (Float) and retailMarginAmount (Float) fields alongside existing wholesaleAmount, wholesalePercentage, retailPrice, and retailPercentage fields.",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-65",
+      "summary": "Add date field to Retail Account entries with auto-population of today's date, date range filter (From/To) to view entries between two dates, and chronological display of all income/expense entries",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-66",
+      "summary": "Update the RetailEntry data model in backend main.mo to add a date field (type Int) storing timestamp in nanoseconds. This field must be included in both income and expense entries.",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-72",
+      "summary": "Update backend methods addRetailEntry and updateRetailEntry in main.mo to accept and store the date field. When creating a new entry, if no date is provided, default to the current timestamp in nanoseconds using Time.now().",
+      "reqIds": [
+        "REQ-70"
       ],
       "status": "pending"
     }

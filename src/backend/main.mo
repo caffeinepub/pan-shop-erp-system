@@ -1,25 +1,28 @@
 import List "mo:core/List";
 import Map "mo:core/Map";
 import Nat "mo:core/Nat";
-import Array "mo:core/Array";
 import Text "mo:core/Text";
 import Time "mo:core/Time";
 import Order "mo:core/Order";
+import Float "mo:core/Float";
 import Runtime "mo:core/Runtime";
 import Iter "mo:core/Iter";
+import Array "mo:core/Array";
 import Principal "mo:core/Principal";
 import Storage "blob-storage/Storage";
 import MixinStorage "blob-storage/Mixin";
 import MixinAuthorization "authorization/MixinAuthorization";
 import AccessControl "authorization/access-control";
+import Migration "migration";
 
+(with migration = Migration.run)
 actor {
   include MixinStorage();
 
   let accessControlState = AccessControl.initState();
   include MixinAuthorization(accessControlState);
 
-  public type UserProfile = {
+  type UserProfile = {
     name : Text;
     role : Text;
     department : ?Text;
@@ -120,10 +123,12 @@ actor {
     quantity : Nat;
     rate : Nat;
     totalAmount : Nat;
-    wholesale : Nat;
+    wholesaleAmount : Nat;
     wholesalePercentage : Nat;
-    retail : Nat;
+    wholesaleMarginAmount : Float;
+    retailPrice : Nat;
     retailPercentage : Nat;
+    retailMarginAmount : Float;
   };
 
   public type PurchaseOrder = {
@@ -147,30 +152,24 @@ actor {
     customerType : CustomerType;
     lineItems : [BillingLineItem];
     totalAmount : Nat;
+    paidAmount : Float;
+    pendingAmount : Float;
+    previousBalance : Float;
     createdAt : Time.Time;
   };
 
   let purchases = Map.empty<Text, PurchaseOrder>();
   let billings = Map.empty<Text, Billing>();
 
-  type Expense = {
+  public type RetailEntry = {
     description : Text;
     amount : Nat;
     billImage : ?Storage.ExternalBlob;
     createdAt : Time.Time;
+    date : Int;
   };
 
-  type Payment = {
-    amount : Nat;
-    paymentMode : {
-      #cash;
-      #online;
-    };
-    createdAt : Time.Time;
-  };
-
-  let expenses = Map.empty<Text, Expense>();
-  let payments = Map.empty<Text, Payment>();
+  let retailEntries = Map.empty<Text, RetailEntry>();
 
   module ProductInventory {
     public func compareByQuantity(p1 : ProductInventory, p2 : ProductInventory) : Order.Order {
@@ -319,11 +318,51 @@ actor {
     purchases.values().toArray();
   };
 
-  public shared ({ caller }) func createBilling(billing : Billing) : async () {
+  public query ({ caller }) func getCustomerPendingBalance(customerCode : Text) : async Float {
+    if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
+      Runtime.trap("Unauthorized: Only users can view balances");
+    };
+
+    var totalPending : Float = 0.0;
+    billings.forEach(
+      func(_key, billing) {
+        if (billing.customerCode == customerCode) {
+          totalPending += billing.pendingAmount;
+        };
+      }
+    );
+    totalPending;
+  };
+
+  public shared ({ caller }) func createBilling(billing : Billing) : async {
+    previousBalance : Float;
+    paidAmount : Float;
+  } {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can create billings");
     };
-    billings.add(billing.customerCode, billing);
+
+    var previousBalance : Float = 0.0;
+    billings.forEach(
+      func(_key, bill) {
+        if (bill.customerCode == billing.customerCode) {
+          previousBalance += bill.pendingAmount;
+        };
+      }
+    );
+
+    let pendingAmount : Float = billing.totalAmount.toFloat() - billing.paidAmount;
+    let completedBilling : Billing = {
+      billing with
+      pendingAmount;
+      previousBalance;
+    };
+    billings.add(billing.customerCode, completedBilling);
+
+    {
+      previousBalance;
+      paidAmount = billing.paidAmount;
+    };
   };
 
   public query ({ caller }) func getBilling(customerCode : Text) : async ?Billing {
@@ -340,46 +379,18 @@ actor {
     billings.values().toArray();
   };
 
-  public shared ({ caller }) func addExpense(expense : Expense) : async () {
-    if (not AccessControl.isAdmin(accessControlState, caller)) {
-      Runtime.trap("Unauthorized: Only admins can add expenses");
-    };
-    expenses.add(expense.description, expense);
-  };
-
-  public query ({ caller }) func getExpense(description : Text) : async ?Expense {
+  public query ({ caller }) func getRetailEntry(entryId : Text) : async ?RetailEntry {
     if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      Runtime.trap("Unauthorized: Only users can view expenses");
+      Runtime.trap("Unauthorized: Only users can view retail entries");
     };
-    expenses.get(description);
+    retailEntries.get(entryId);
   };
 
-  public query ({ caller }) func getAllExpenses() : async [Expense] {
+  public query ({ caller }) func getAllRetailEntries() : async [RetailEntry] {
     if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      Runtime.trap("Unauthorized: Only users can view expenses");
+      Runtime.trap("Unauthorized: Only users can view retail entries");
     };
-    expenses.values().toArray();
-  };
-
-  public shared ({ caller }) func addPayment(payment : Payment) : async () {
-    if (not AccessControl.isAdmin(accessControlState, caller)) {
-      Runtime.trap("Unauthorized: Only admins can add payments");
-    };
-    payments.add(payment.amount.toText(), payment);
-  };
-
-  public query ({ caller }) func getPayment(amount : Text) : async ?Payment {
-    if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      Runtime.trap("Unauthorized: Only users can view payments");
-    };
-    payments.get(amount);
-  };
-
-  public query ({ caller }) func getAllPayments() : async [Payment] {
-    if (not (AccessControl.hasPermission(accessControlState, caller, #user))) {
-      Runtime.trap("Unauthorized: Only users can view payments");
-    };
-    payments.values().toArray();
+    retailEntries.values().toArray();
   };
 
   public shared ({ caller }) func uploadBillImage(image : Storage.ExternalBlob) : async Storage.ExternalBlob {
@@ -389,7 +400,24 @@ actor {
     image;
   };
 
-  // Delete customer
+  public shared ({ caller }) func addRetailEntry(entry : RetailEntry) : async () {
+    if (not AccessControl.isAdmin(accessControlState, caller)) {
+      Runtime.trap("Unauthorized: Only admins can add retail entries");
+    };
+
+    let finalDate = if (entry.date == 0) {
+      Time.now();
+    } else {
+      entry.date;
+    };
+
+    let entryWithDate = {
+      entry with
+      date = finalDate;
+    };
+    retailEntries.add(entry.description, entryWithDate);
+  };
+
   public shared ({ caller }) func deleteCustomer(customerCode : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete customers");
@@ -403,7 +431,6 @@ actor {
     };
   };
 
-  // Delete supplier
   public shared ({ caller }) func deleteSupplier(supplierCode : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete suppliers");
@@ -417,7 +444,6 @@ actor {
     };
   };
 
-  // Delete purchase order
   public shared ({ caller }) func deletePurchaseOrder(supplierCode : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete purchase orders");
@@ -431,7 +457,6 @@ actor {
     };
   };
 
-  // Delete depot product
   public shared ({ caller }) func deleteProduct(productName : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete products");
@@ -446,7 +471,6 @@ actor {
     depot.addAll(updatedDepot.values());
   };
 
-  // Delete billing
   public shared ({ caller }) func deleteBilling(customerCode : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete billings");
@@ -460,30 +484,15 @@ actor {
     };
   };
 
-  // Delete payment
-  public shared ({ caller }) func deletePayment(paymentKey : Text) : async () {
-    if (not AccessControl.isAdmin(accessControlState, caller)) {
-      Runtime.trap("Unauthorized: Only admins can delete payments");
-    };
-
-    switch (payments.get(paymentKey)) {
-      case (null) { Runtime.trap("No payment found with key " # paymentKey) };
-      case (?_) {
-        payments.remove(paymentKey);
-      };
-    };
-  };
-
-  // Delete retail entry
-  public shared ({ caller }) func deleteRetailEntry(expenseDescription : Text) : async () {
+  public shared ({ caller }) func deleteRetailEntry(entryId : Text) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can delete retail entries");
     };
 
-    switch (expenses.get(expenseDescription)) {
-      case (null) { Runtime.trap("No expense found with description " # expenseDescription) };
+    switch (retailEntries.get(entryId)) {
+      case (null) { Runtime.trap("No entry found with ID " # entryId) };
       case (?_) {
-        expenses.remove(expenseDescription);
+        retailEntries.remove(entryId);
       };
     };
   };
@@ -568,28 +577,25 @@ actor {
     };
   };
 
-  public shared ({ caller }) func updatePayment(paymentKey : Text, updatedPayment : Payment) : async () {
-    if (not AccessControl.isAdmin(accessControlState, caller)) {
-      Runtime.trap("Unauthorized: Only admins can update payments");
-    };
-
-    switch (payments.get(paymentKey)) {
-      case (null) { Runtime.trap("No payment found with key " # paymentKey) };
-      case (?_) {
-        payments.add(paymentKey, updatedPayment);
-      };
-    };
-  };
-
-  public shared ({ caller }) func updateRetailEntry(expenseDescription : Text, updatedExpense : Expense) : async () {
+  public shared ({ caller }) func updateRetailEntry(entryId : Text, updatedEntry : RetailEntry) : async () {
     if (not AccessControl.isAdmin(accessControlState, caller)) {
       Runtime.trap("Unauthorized: Only admins can update retail entries");
     };
 
-    switch (expenses.get(expenseDescription)) {
-      case (null) { Runtime.trap("No expense found with description " # expenseDescription) };
+    switch (retailEntries.get(entryId)) {
+      case (null) { Runtime.trap("No entry found with ID " # entryId) };
       case (?_) {
-        expenses.add(expenseDescription, updatedExpense);
+        let finalDate = if (updatedEntry.date == 0) {
+          Time.now();
+        } else {
+          updatedEntry.date;
+        };
+
+        let entryWithDate = {
+          updatedEntry with
+          date = finalDate;
+        };
+        retailEntries.add(entryId, entryWithDate);
       };
     };
   };

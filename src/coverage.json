@@ -1,205 +1,102 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-20T19:06:01.694Z",
+  "generatedAt": "2026-02-22T19:39:45.247Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 13,
-    "implemented": 10,
+    "total": 7,
+    "implemented": 5,
     "items": [
       {
-        "id": "REQ-30",
-        "summary": "Implement a complete invisible dark backdrop overlay for all dialog components across the application. When any dialog opens (Add, Edit, Create forms), the background content must be completely hidden behind a full dark overlay with no UI mixing or overlap. Apply this to all dialogs in: CustomerFormDialog, SupplierFormDialog, BillingFormDialog, PurchaseOrderDialog, AddProductDialog, PaymentDialog, RetailEntryDialog, and ProfileSetupDialog.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/components/CustomerFormDialog.tsx",
-          "frontend/src/components/SupplierFormDialog.tsx",
-          "frontend/src/components/BillingFormDialog.tsx",
-          "frontend/src/components/PurchaseOrderDialog.tsx",
-          "frontend/src/components/AddProductDialog.tsx",
-          "frontend/src/components/PaymentDialog.tsx",
-          "frontend/src/components/RetailEntryDialog.tsx",
-          "frontend/src/components/ProfileSetupDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/components/CustomerFormDialog.tsx",
-          "frontend/src/components/SupplierFormDialog.tsx",
-          "frontend/src/components/BillingFormDialog.tsx",
-          "frontend/src/components/PurchaseOrderDialog.tsx",
-          "frontend/src/components/AddProductDialog.tsx",
-          "frontend/src/components/PaymentDialog.tsx",
-          "frontend/src/components/RetailEntryDialog.tsx",
-          "frontend/src/components/ProfileSetupDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-31",
-        "summary": "Add edit and remove action buttons to the Customers module (CustomerDashboardPage). Each customer card must display edit and remove buttons that allow users to modify customer details or delete customer records. Edit button opens CustomerFormDialog pre-populated with existing customer data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/CustomerDashboardPage.tsx",
-          "frontend/src/components/CustomerFormDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/CustomerDashboardPage.tsx",
-          "frontend/src/components/CustomerFormDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-32",
-        "summary": "Add edit and remove action buttons to the Suppliers module (SupplierDashboardPage). Each supplier card must display edit and remove buttons that allow users to modify supplier details or delete supplier records. Edit button opens SupplierFormDialog pre-populated with existing supplier data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/SupplierDashboardPage.tsx",
-          "frontend/src/components/SupplierFormDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/SupplierDashboardPage.tsx",
-          "frontend/src/components/SupplierFormDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-33",
-        "summary": "Add edit and remove action buttons to the Purchase module (PurchaseOrdersPage). Each purchase order card must display edit and remove buttons that allow users to modify purchase order details or delete purchase order records. Edit button opens PurchaseOrderDialog pre-populated with existing order data including all line items.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/PurchaseOrdersPage.tsx",
-          "frontend/src/components/PurchaseOrderDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/PurchaseOrdersPage.tsx",
-          "frontend/src/components/PurchaseOrderDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-34",
-        "summary": "Add edit and remove action buttons to the Depot module (DepotPage). Each product row in the depot inventory table must display edit and remove buttons that allow users to modify product details (name, quantity, pricing) or delete product records. Edit button opens AddProductDialog pre-populated with existing product data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/DepotPage.tsx",
-          "frontend/src/components/AddProductDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/DepotPage.tsx",
-          "frontend/src/components/AddProductDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-35",
-        "summary": "Add edit and remove action buttons to the Billing module (BillingPage). Each billing record card must display edit and remove buttons that allow users to modify billing details or delete billing records. Edit button opens BillingFormDialog pre-populated with existing billing data including all line items and customer information.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/BillingPage.tsx",
-          "frontend/src/components/BillingFormDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/BillingPage.tsx",
-          "frontend/src/components/BillingFormDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-36",
-        "summary": "Add edit and remove action buttons to the Payments module (PaymentsPage). Each payment record must display edit and remove buttons that allow users to modify payment details (amount, mode) or delete payment records. Edit button opens PaymentDialog pre-populated with existing payment data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/PaymentsPage.tsx",
-          "frontend/src/components/PaymentDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/PaymentsPage.tsx",
-          "frontend/src/components/PaymentDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-37",
-        "summary": "Add edit and remove action buttons to the Retail Account module (RetailAccountPage) for both income and expense entries. Each entry (income or expense) must display edit and remove buttons that allow users to modify entry details (description, amount, bill image) or delete entries. Edit button opens RetailEntryDialog pre-populated with existing entry data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/pages/RetailAccountPage.tsx",
-          "frontend/src/components/RetailEntryDialog.tsx"
-        ],
-        "matchedFiles": [
-          "frontend/src/pages/RetailAccountPage.tsx",
-          "frontend/src/components/RetailEntryDialog.tsx"
-        ]
-      },
-      {
-        "id": "REQ-38",
-        "summary": "Add edit functionality to the Company Details module (CompanyDetailsPage). The existing form already allows editing company information. Ensure the form properly saves updates and displays success feedback when company details are modified.",
-        "status": "missing",
-        "plannedFiles": [
-          "frontend/src/pages/CompanyDetailsPage.tsx"
-        ],
-        "matchedFiles": []
-      },
-      {
-        "id": "REQ-39",
-        "summary": "Implement backend delete operations for all modules. Add delete methods in main.mo for: deleteCustomer, deleteSupplier, deletePurchaseOrder, deleteProduct (depot), deleteBilling, deletePayment, and deleteRetailEntry (income/expense). Each delete method must verify the resource exists and handle proper deletion from the respective HashMap storage.",
+        "id": "REQ-64",
+        "summary": "Update the RetailEntry data model in backend main.mo to add a date field (type Int) storing timestamp in nanoseconds. This field must be included in both income and expense entries.",
         "status": "unknown",
         "plannedFiles": [],
         "matchedFiles": []
       },
       {
-        "id": "REQ-40",
-        "summary": "Implement backend update operations for all modules. Add update methods in main.mo for: updateCustomer, updateSupplier, updatePurchaseOrder, updateProduct (depot), updateBilling, updatePayment, and updateRetailEntry. Each update method must verify the resource exists, validate the new data, and update the respective HashMap storage while preserving the original ID and creation timestamp.",
+        "id": "REQ-65",
+        "summary": "Update RetailEntryDialog.tsx to include a date picker input field that auto-populates with today's date by default. Users must be able to change the date before saving the entry. When editing an existing entry, pre-populate the date picker with the entry's saved date.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/RetailEntryDialog.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/RetailEntryDialog.tsx"
+        ]
+      },
+      {
+        "id": "REQ-66",
+        "summary": "Update useAddRetailEntry and useUpdateRetailEntry hooks in useQueries.ts to include the date field (converted to nanosecond timestamp) when submitting retail entry data to the backend.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts"
+        ]
+      },
+      {
+        "id": "REQ-67",
+        "summary": "Add date range filter controls to RetailAccountPage.tsx with two date picker inputs labeled 'From' and 'To' positioned at the top of the page above the income and expense tabs. Both date pickers should default to show all entries (no date restriction) when the page loads.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-68",
+        "summary": "Implement client-side date range filtering logic in RetailAccountPage.tsx that filters both income and expense entries based on the selected 'From' and 'To' dates. When either date picker changes, automatically filter the displayed entries to show only those falling within the selected date range (inclusive).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-69",
+        "summary": "Update RetailAccountPage.tsx to display the date alongside each income and expense entry in the list. Format the date in a readable format (e.g., 'DD MMM YYYY' or 'MM/DD/YYYY'). Entries should be displayed in chronological order (most recent first) within each tab.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/RetailAccountPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-70",
+        "summary": "Update backend methods addRetailEntry and updateRetailEntry in main.mo to accept and store the date field. When creating a new entry, if no date is provided, default to the current timestamp in nanoseconds using Time.now().",
         "status": "unknown",
         "plannedFiles": [],
         "matchedFiles": []
-      },
-      {
-        "id": "REQ-41",
-        "summary": "Create React Query mutation hooks in useQueries.ts for all delete operations: useDeleteCustomer, useDeleteSupplier, useDeletePurchaseOrder, useDeleteProduct, useDeleteBilling, useDeletePayment, and useDeleteRetailEntry. Each hook must invalidate relevant queries after successful deletion to refresh the UI.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/hooks/useQueries.ts"
-        ],
-        "matchedFiles": [
-          "frontend/src/hooks/useQueries.ts"
-        ]
-      },
-      {
-        "id": "REQ-42",
-        "summary": "Create React Query mutation hooks in useQueries.ts for all update operations: useUpdateCustomer, useUpdateSupplier, useUpdatePurchaseOrder, useUpdateProduct, useUpdateBilling, useUpdatePayment, and useUpdateRetailEntry. Each hook must invalidate relevant queries after successful update to refresh the UI with the latest data.",
-        "status": "implemented",
-        "plannedFiles": [
-          "frontend/src/hooks/useQueries.ts"
-        ],
-        "matchedFiles": [
-          "frontend/src/hooks/useQueries.ts"
-        ]
       }
     ]
   },
   "changedFiles": [
     "backend/main.mo",
+    "backend/migration.mo",
     "build-request.json",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
-    "frontend/src/App.tsx",
     "frontend/src/backend.d.ts",
     "frontend/src/backend.ts",
-    "frontend/src/components/AddProductDialog.tsx",
-    "frontend/src/components/BillingFormDialog.tsx",
-    "frontend/src/components/CustomerFormDialog.tsx",
-    "frontend/src/components/PaymentDialog.tsx",
-    "frontend/src/components/ProfileSetupDialog.tsx",
-    "frontend/src/components/PurchaseOrderDialog.tsx",
     "frontend/src/components/RetailEntryDialog.tsx",
-    "frontend/src/components/SupplierFormDialog.tsx",
     "frontend/src/declarations/backend.did.d.ts",
     "frontend/src/declarations/backend.did.js",
     "frontend/src/hooks/useQueries.ts",
-    "frontend/src/pages/BillingPage.tsx",
-    "frontend/src/pages/CustomerDashboardPage.tsx",
-    "frontend/src/pages/DepotPage.tsx",
-    "frontend/src/pages/PaymentsPage.tsx",
-    "frontend/src/pages/PurchaseOrdersPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/MonthlyReportPage.tsx",
     "frontend/src/pages/RetailAccountPage.tsx",
-    "frontend/src/pages/SupplierDashboardPage.tsx",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

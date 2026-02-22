@@ -8,8 +8,7 @@ import type {
   ProductInventory,
   PurchaseOrder,
   Billing,
-  Payment,
-  Expense,
+  RetailEntry,
 } from '../backend';
 import { toast } from 'sonner';
 
@@ -384,6 +383,19 @@ export function useGetAllBillings() {
   });
 }
 
+export function useGetCustomerPendingBalance(customerCode: string) {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<number>({
+    queryKey: ['customerPendingBalance', customerCode],
+    queryFn: async () => {
+      if (!actor) return 0;
+      return actor.getCustomerPendingBalance(customerCode);
+    },
+    enabled: !!actor && !isFetching && !!customerCode,
+  });
+}
+
 export function useCreateBilling() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
@@ -395,6 +407,7 @@ export function useCreateBilling() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['billings'] });
+      queryClient.invalidateQueries({ queryKey: ['customerPendingBalance'] });
       toast.success('Billing created successfully');
     },
     onError: (error: Error) => {
@@ -414,6 +427,7 @@ export function useUpdateBilling() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['billings'] });
+      queryClient.invalidateQueries({ queryKey: ['customerPendingBalance'] });
       toast.success('Billing updated successfully');
     },
     onError: (error: Error) => {
@@ -433,6 +447,7 @@ export function useDeleteBilling() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['billings'] });
+      queryClient.invalidateQueries({ queryKey: ['customerPendingBalance'] });
       toast.success('Billing deleted successfully');
     },
     onError: (error: Error) => {
@@ -441,102 +456,31 @@ export function useDeleteBilling() {
   });
 }
 
-// Payment queries
-export function useGetAllPayments() {
+// Retail Entry queries
+export function useGetAllRetailEntries() {
   const { actor, isFetching } = useActor();
 
-  return useQuery<Payment[]>({
-    queryKey: ['payments'],
+  return useQuery<RetailEntry[]>({
+    queryKey: ['retailEntries'],
     queryFn: async () => {
       if (!actor) return [];
-      return actor.getAllPayments();
+      return actor.getAllRetailEntries();
     },
     enabled: !!actor && !isFetching,
   });
 }
 
-export function useAddPayment() {
+export function useAddRetailEntry() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (payment: Payment) => {
+    mutationFn: async (entry: RetailEntry) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.addPayment(payment);
+      return actor.addRetailEntry(entry);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
-      toast.success('Payment added successfully');
-    },
-    onError: (error: Error) => {
-      toast.error(`Failed to add payment: ${error.message}`);
-    },
-  });
-}
-
-export function useUpdatePayment() {
-  const { actor } = useActor();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async ({ paymentKey, payment }: { paymentKey: string; payment: Payment }) => {
-      if (!actor) throw new Error('Actor not available');
-      return actor.updatePayment(paymentKey, payment);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
-      toast.success('Payment updated successfully');
-    },
-    onError: (error: Error) => {
-      toast.error(`Failed to update payment: ${error.message}`);
-    },
-  });
-}
-
-export function useDeletePayment() {
-  const { actor } = useActor();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (paymentKey: string) => {
-      if (!actor) throw new Error('Actor not available');
-      return actor.deletePayment(paymentKey);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['payments'] });
-      toast.success('Payment deleted successfully');
-    },
-    onError: (error: Error) => {
-      toast.error(`Failed to delete payment: ${error.message}`);
-    },
-  });
-}
-
-// Retail Account (Expense) queries
-export function useGetAllExpenses() {
-  const { actor, isFetching } = useActor();
-
-  return useQuery<Expense[]>({
-    queryKey: ['expenses'],
-    queryFn: async () => {
-      if (!actor) return [];
-      return actor.getAllExpenses();
-    },
-    enabled: !!actor && !isFetching,
-  });
-}
-
-export function useAddExpense() {
-  const { actor } = useActor();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (expense: Expense) => {
-      if (!actor) throw new Error('Actor not available');
-      return actor.addExpense(expense);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
+      queryClient.invalidateQueries({ queryKey: ['retailEntries'] });
       toast.success('Entry added successfully');
     },
     onError: (error: Error) => {
@@ -550,12 +494,12 @@ export function useUpdateRetailEntry() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ expenseDescription, expense }: { expenseDescription: string; expense: Expense }) => {
+    mutationFn: async ({ description, entry }: { description: string; entry: RetailEntry }) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.updateRetailEntry(expenseDescription, expense);
+      return actor.updateRetailEntry(description, entry);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
+      queryClient.invalidateQueries({ queryKey: ['retailEntries'] });
       toast.success('Entry updated successfully');
     },
     onError: (error: Error) => {
@@ -569,12 +513,12 @@ export function useDeleteRetailEntry() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (expenseDescription: string) => {
+    mutationFn: async (description: string) => {
       if (!actor) throw new Error('Actor not available');
-      return actor.deleteRetailEntry(expenseDescription);
+      return actor.deleteRetailEntry(description);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['expenses'] });
+      queryClient.invalidateQueries({ queryKey: ['retailEntries'] });
       toast.success('Entry deleted successfully');
     },
     onError: (error: Error) => {

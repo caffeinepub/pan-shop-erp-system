@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { useGetAllBillings, useDeleteBilling } from '../hooks/useQueries';
+import { useGetAllBillings, useDeleteBilling, useGetAllCustomers } from '../hooks/useQueries';
 import BillingFormDialog from '../components/BillingFormDialog';
+import ThermalPrintPreview from '../components/ThermalPrintPreview';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -13,16 +14,19 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Plus, Edit, Trash2 } from 'lucide-react';
+import { Plus, Edit, Trash2, Printer } from 'lucide-react';
 import type { Billing } from '../backend';
 
 export default function BillingPage() {
   const { data: billings = [], isLoading } = useGetAllBillings();
+  const { data: customers = [] } = useGetAllCustomers();
   const deleteBilling = useDeleteBilling();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingBilling, setEditingBilling] = useState<Billing | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [billingToDelete, setBillingToDelete] = useState<Billing | null>(null);
+  const [printPreviewOpen, setPrintPreviewOpen] = useState(false);
+  const [billingToPrint, setBillingToPrint] = useState<Billing | null>(null);
 
   const handleAddBilling = () => {
     setEditingBilling(null);
@@ -51,6 +55,16 @@ export default function BillingPage() {
     }
   };
 
+  const handlePrintClick = (billing: Billing) => {
+    setBillingToPrint(billing);
+    setPrintPreviewOpen(true);
+  };
+
+  const getCustomerName = (customerCode: string) => {
+    const customer = customers.find(c => c.customerCode === customerCode);
+    return customer?.companyName || customerCode;
+  };
+
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-full">
@@ -70,44 +84,86 @@ export default function BillingPage() {
       </div>
 
       <div className="grid grid-cols-1 gap-4">
-        {billings.map((billing) => (
-          <div key={billing.customerCode} className="border rounded-lg p-6 space-y-4 hover:shadow-md transition-shadow">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="font-semibold text-lg">Customer: {billing.customerCode}</h3>
-                <p className="text-sm text-muted-foreground">
-                  {new Date(Number(billing.createdAt) / 1000000).toLocaleDateString()}
-                </p>
-              </div>
-              <Badge variant={billing.customerType === 'wholesaler' ? 'default' : 'secondary'}>
-                {billing.customerType === 'wholesaler' ? 'Wholesaler' : 'Retailer'}
-              </Badge>
-            </div>
-
-            {billing.lineItems.length > 0 && (
-              <div className="space-y-2">
-                <p className="font-medium text-sm">Line Items:</p>
-                <div className="space-y-2">
-                  {billing.lineItems.map((item, idx) => (
-                    <div key={idx} className="bg-muted/50 rounded p-3 text-sm">
-                      <div className="flex justify-between">
-                        <div>
-                          <p className="font-medium">{item.productName}</p>
-                          <p className="text-muted-foreground">
-                            Qty: {item.quantity.toString()} × Rate: {item.rate.toString()}
-                          </p>
-                        </div>
-                        <p className="font-semibold">{item.totalAmount.toString()}</p>
-                      </div>
-                    </div>
-                  ))}
+        {billings.map((billing) => {
+          const grandTotal = Number(billing.totalAmount) + billing.previousBalance;
+          const isPaid = billing.pendingAmount === 0;
+          
+          return (
+            <div key={billing.customerCode} className="border rounded-lg p-6 space-y-4 hover:shadow-md transition-shadow">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h3 className="font-semibold text-lg">{getCustomerName(billing.customerCode)}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Code: {billing.customerCode} • {new Date(Number(billing.createdAt) / 1000000).toLocaleDateString()}
+                  </p>
+                </div>
+                <div className="flex gap-2">
+                  <Badge variant={billing.customerType === 'wholesaler' ? 'default' : 'secondary'}>
+                    {billing.customerType === 'wholesaler' ? 'Wholesaler' : 'Retailer'}
+                  </Badge>
+                  <Badge variant={isPaid ? 'default' : 'destructive'}>
+                    {isPaid ? 'Paid' : 'Pending'}
+                  </Badge>
                 </div>
               </div>
-            )}
 
-            <div className="flex items-center justify-between pt-2 border-t">
-              <p className="text-lg font-bold">Total: {billing.totalAmount.toString()}</p>
-              <div className="flex gap-2">
+              {billing.lineItems.length > 0 && (
+                <div className="space-y-2">
+                  <p className="font-medium text-sm">Line Items:</p>
+                  <div className="space-y-2">
+                    {billing.lineItems.map((item, idx) => (
+                      <div key={idx} className="bg-muted/50 rounded p-3 text-sm">
+                        <div className="flex justify-between">
+                          <div>
+                            <p className="font-medium">{item.productName}</p>
+                            <p className="text-muted-foreground">
+                              Qty: {item.quantity.toString()} × ₹{item.rate.toString()}
+                            </p>
+                          </div>
+                          <p className="font-semibold">₹{item.totalAmount.toString()}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="space-y-2 pt-2 border-t">
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Previous Balance:</span>
+                  <span className="font-medium">₹{billing.previousBalance.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Current Bill:</span>
+                  <span className="font-medium">₹{billing.totalAmount.toString()}</span>
+                </div>
+                <div className="flex justify-between font-semibold">
+                  <span>Grand Total:</span>
+                  <span>₹{grandTotal.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between text-sm">
+                  <span className="text-muted-foreground">Paid Amount:</span>
+                  <span className="font-medium text-green-600">₹{billing.paidAmount.toFixed(2)}</span>
+                </div>
+                <div className="flex justify-between font-semibold">
+                  <span className={billing.pendingAmount > 0 ? 'text-red-600' : 'text-green-600'}>
+                    Pending Amount:
+                  </span>
+                  <span className={billing.pendingAmount > 0 ? 'text-red-600' : 'text-green-600'}>
+                    ₹{billing.pendingAmount.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handlePrintClick(billing)}
+                >
+                  <Printer className="h-4 w-4 mr-1" />
+                  Print
+                </Button>
                 <Button
                   variant="outline"
                   size="sm"
@@ -126,8 +182,8 @@ export default function BillingPage() {
                 </Button>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {billings.length === 0 && (
@@ -137,6 +193,15 @@ export default function BillingPage() {
       )}
 
       <BillingFormDialog open={dialogOpen} onOpenChange={setDialogOpen} billing={editingBilling} />
+
+      {billingToPrint && (
+        <ThermalPrintPreview
+          open={printPreviewOpen}
+          onOpenChange={setPrintPreviewOpen}
+          billing={billingToPrint}
+          customerName={getCustomerName(billingToPrint.customerCode)}
+        />
+      )}
 
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent className="bg-background">

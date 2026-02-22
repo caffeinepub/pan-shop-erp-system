@@ -41,19 +41,6 @@ export const CustomerProfile = IDL.Record({
   'phoneNumber' : IDL.Text,
   'customerCode' : IDL.Text,
 });
-export const ExternalBlob = IDL.Vec(IDL.Nat8);
-export const Time = IDL.Int;
-export const Expense = IDL.Record({
-  'billImage' : IDL.Opt(ExternalBlob),
-  'createdAt' : Time,
-  'description' : IDL.Text,
-  'amount' : IDL.Nat,
-});
-export const Payment = IDL.Record({
-  'createdAt' : Time,
-  'paymentMode' : IDL.Variant({ 'cash' : IDL.Null, 'online' : IDL.Null }),
-  'amount' : IDL.Nat,
-});
 export const ProductPricing = IDL.Record({
   'retailPrice' : IDL.Nat,
   'purchasePrice' : IDL.Nat,
@@ -66,6 +53,15 @@ export const ProductInventory = IDL.Record({
   'unit' : IDL.Text,
   'productName' : IDL.Text,
   'quantity' : IDL.Nat,
+});
+export const ExternalBlob = IDL.Vec(IDL.Nat8);
+export const Time = IDL.Int;
+export const RetailEntry = IDL.Record({
+  'billImage' : IDL.Opt(ExternalBlob),
+  'date' : IDL.Int,
+  'createdAt' : Time,
+  'description' : IDL.Text,
+  'amount' : IDL.Nat,
 });
 export const SupplierProfile = IDL.Record({
   'contacts' : IDL.Vec(ContactPerson),
@@ -88,17 +84,22 @@ export const Billing = IDL.Record({
   'lineItems' : IDL.Vec(BillingLineItem),
   'createdAt' : Time,
   'totalAmount' : IDL.Nat,
+  'paidAmount' : IDL.Float64,
+  'pendingAmount' : IDL.Float64,
+  'previousBalance' : IDL.Float64,
   'customerCode' : IDL.Text,
 });
 export const PurchaseLineItem = IDL.Record({
-  'retail' : IDL.Nat,
+  'wholesaleAmount' : IDL.Nat,
+  'retailPrice' : IDL.Nat,
   'rate' : IDL.Nat,
+  'retailMarginAmount' : IDL.Float64,
   'retailPercentage' : IDL.Nat,
+  'wholesaleMarginAmount' : IDL.Float64,
   'productName' : IDL.Text,
   'totalAmount' : IDL.Nat,
   'quantity' : IDL.Nat,
   'wholesalePercentage' : IDL.Nat,
-  'wholesale' : IDL.Nat,
 });
 export const PurchaseOrder = IDL.Record({
   'lineItems' : IDL.Vec(PurchaseLineItem),
@@ -150,9 +151,8 @@ export const idlService = IDL.Service({
   '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
   'addCompany' : IDL.Func([CompanyDetails], [], []),
   'addCustomer' : IDL.Func([CustomerProfile], [IDL.Text], []),
-  'addExpense' : IDL.Func([Expense], [], []),
-  'addPayment' : IDL.Func([Payment], [], []),
   'addProductToDepot' : IDL.Func([ProductInventory], [], []),
+  'addRetailEntry' : IDL.Func([RetailEntry], [], []),
   'addSupplier' : IDL.Func([SupplierProfile], [IDL.Text], []),
   'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
   'calculateProfitPercentage' : IDL.Func(
@@ -160,36 +160,43 @@ export const idlService = IDL.Service({
       [IDL.Float64],
       ['query'],
     ),
-  'createBilling' : IDL.Func([Billing], [], []),
+  'createBilling' : IDL.Func(
+      [Billing],
+      [
+        IDL.Record({
+          'paidAmount' : IDL.Float64,
+          'previousBalance' : IDL.Float64,
+        }),
+      ],
+      [],
+    ),
   'createEstimate' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Nat], []),
   'createPurchaseOrder' : IDL.Func([PurchaseOrder], [], []),
   'deleteBilling' : IDL.Func([IDL.Text], [], []),
   'deleteCustomer' : IDL.Func([IDL.Text], [], []),
-  'deletePayment' : IDL.Func([IDL.Text], [], []),
   'deleteProduct' : IDL.Func([IDL.Text], [], []),
   'deletePurchaseOrder' : IDL.Func([IDL.Text], [], []),
   'deleteRetailEntry' : IDL.Func([IDL.Text], [], []),
   'deleteSupplier' : IDL.Func([IDL.Text], [], []),
   'getAllBillings' : IDL.Func([], [IDL.Vec(Billing)], ['query']),
   'getAllCustomers' : IDL.Func([], [IDL.Vec(CustomerProfile)], ['query']),
-  'getAllExpenses' : IDL.Func([], [IDL.Vec(Expense)], ['query']),
-  'getAllPayments' : IDL.Func([], [IDL.Vec(Payment)], ['query']),
   'getAllPurchaseOrders' : IDL.Func([], [IDL.Vec(PurchaseOrder)], ['query']),
+  'getAllRetailEntries' : IDL.Func([], [IDL.Vec(RetailEntry)], ['query']),
   'getAllSuppliers' : IDL.Func([], [IDL.Vec(SupplierProfile)], ['query']),
   'getBilling' : IDL.Func([IDL.Text], [IDL.Opt(Billing)], ['query']),
   'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
   'getCompany' : IDL.Func([IDL.Text], [IDL.Opt(CompanyDetails)], ['query']),
   'getCustomer' : IDL.Func([IDL.Text], [IDL.Opt(CustomerProfile)], ['query']),
+  'getCustomerPendingBalance' : IDL.Func([IDL.Text], [IDL.Float64], ['query']),
   'getDepotInventory' : IDL.Func([], [IDL.Vec(ProductInventory)], ['query']),
   'getEstimate' : IDL.Func([IDL.Nat], [IDL.Opt(Estimate)], ['query']),
-  'getExpense' : IDL.Func([IDL.Text], [IDL.Opt(Expense)], ['query']),
-  'getPayment' : IDL.Func([IDL.Text], [IDL.Opt(Payment)], ['query']),
   'getPurchaseOrder' : IDL.Func(
       [IDL.Text],
       [IDL.Opt(PurchaseOrder)],
       ['query'],
     ),
+  'getRetailEntry' : IDL.Func([IDL.Text], [IDL.Opt(RetailEntry)], ['query']),
   'getSupplier' : IDL.Func([IDL.Text], [IDL.Opt(SupplierProfile)], ['query']),
   'getUserProfile' : IDL.Func(
       [IDL.Principal],
@@ -200,10 +207,9 @@ export const idlService = IDL.Service({
   'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
   'updateBilling' : IDL.Func([IDL.Text, Billing], [], []),
   'updateCustomer' : IDL.Func([IDL.Text, CustomerProfile], [], []),
-  'updatePayment' : IDL.Func([IDL.Text, Payment], [], []),
   'updateProduct' : IDL.Func([IDL.Text, ProductInventory], [], []),
   'updatePurchaseOrder' : IDL.Func([IDL.Text, PurchaseOrder], [], []),
-  'updateRetailEntry' : IDL.Func([IDL.Text, Expense], [], []),
+  'updateRetailEntry' : IDL.Func([IDL.Text, RetailEntry], [], []),
   'updateSupplier' : IDL.Func([IDL.Text, SupplierProfile], [], []),
   'uploadBillImage' : IDL.Func([ExternalBlob], [ExternalBlob], []),
 });
@@ -244,19 +250,6 @@ export const idlFactory = ({ IDL }) => {
     'phoneNumber' : IDL.Text,
     'customerCode' : IDL.Text,
   });
-  const ExternalBlob = IDL.Vec(IDL.Nat8);
-  const Time = IDL.Int;
-  const Expense = IDL.Record({
-    'billImage' : IDL.Opt(ExternalBlob),
-    'createdAt' : Time,
-    'description' : IDL.Text,
-    'amount' : IDL.Nat,
-  });
-  const Payment = IDL.Record({
-    'createdAt' : Time,
-    'paymentMode' : IDL.Variant({ 'cash' : IDL.Null, 'online' : IDL.Null }),
-    'amount' : IDL.Nat,
-  });
   const ProductPricing = IDL.Record({
     'retailPrice' : IDL.Nat,
     'purchasePrice' : IDL.Nat,
@@ -269,6 +262,15 @@ export const idlFactory = ({ IDL }) => {
     'unit' : IDL.Text,
     'productName' : IDL.Text,
     'quantity' : IDL.Nat,
+  });
+  const ExternalBlob = IDL.Vec(IDL.Nat8);
+  const Time = IDL.Int;
+  const RetailEntry = IDL.Record({
+    'billImage' : IDL.Opt(ExternalBlob),
+    'date' : IDL.Int,
+    'createdAt' : Time,
+    'description' : IDL.Text,
+    'amount' : IDL.Nat,
   });
   const SupplierProfile = IDL.Record({
     'contacts' : IDL.Vec(ContactPerson),
@@ -291,17 +293,22 @@ export const idlFactory = ({ IDL }) => {
     'lineItems' : IDL.Vec(BillingLineItem),
     'createdAt' : Time,
     'totalAmount' : IDL.Nat,
+    'paidAmount' : IDL.Float64,
+    'pendingAmount' : IDL.Float64,
+    'previousBalance' : IDL.Float64,
     'customerCode' : IDL.Text,
   });
   const PurchaseLineItem = IDL.Record({
-    'retail' : IDL.Nat,
+    'wholesaleAmount' : IDL.Nat,
+    'retailPrice' : IDL.Nat,
     'rate' : IDL.Nat,
+    'retailMarginAmount' : IDL.Float64,
     'retailPercentage' : IDL.Nat,
+    'wholesaleMarginAmount' : IDL.Float64,
     'productName' : IDL.Text,
     'totalAmount' : IDL.Nat,
     'quantity' : IDL.Nat,
     'wholesalePercentage' : IDL.Nat,
-    'wholesale' : IDL.Nat,
   });
   const PurchaseOrder = IDL.Record({
     'lineItems' : IDL.Vec(PurchaseLineItem),
@@ -353,9 +360,8 @@ export const idlFactory = ({ IDL }) => {
     '_initializeAccessControlWithSecret' : IDL.Func([IDL.Text], [], []),
     'addCompany' : IDL.Func([CompanyDetails], [], []),
     'addCustomer' : IDL.Func([CustomerProfile], [IDL.Text], []),
-    'addExpense' : IDL.Func([Expense], [], []),
-    'addPayment' : IDL.Func([Payment], [], []),
     'addProductToDepot' : IDL.Func([ProductInventory], [], []),
+    'addRetailEntry' : IDL.Func([RetailEntry], [], []),
     'addSupplier' : IDL.Func([SupplierProfile], [IDL.Text], []),
     'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
     'calculateProfitPercentage' : IDL.Func(
@@ -363,36 +369,47 @@ export const idlFactory = ({ IDL }) => {
         [IDL.Float64],
         ['query'],
       ),
-    'createBilling' : IDL.Func([Billing], [], []),
+    'createBilling' : IDL.Func(
+        [Billing],
+        [
+          IDL.Record({
+            'paidAmount' : IDL.Float64,
+            'previousBalance' : IDL.Float64,
+          }),
+        ],
+        [],
+      ),
     'createEstimate' : IDL.Func([IDL.Text, IDL.Nat], [IDL.Nat], []),
     'createPurchaseOrder' : IDL.Func([PurchaseOrder], [], []),
     'deleteBilling' : IDL.Func([IDL.Text], [], []),
     'deleteCustomer' : IDL.Func([IDL.Text], [], []),
-    'deletePayment' : IDL.Func([IDL.Text], [], []),
     'deleteProduct' : IDL.Func([IDL.Text], [], []),
     'deletePurchaseOrder' : IDL.Func([IDL.Text], [], []),
     'deleteRetailEntry' : IDL.Func([IDL.Text], [], []),
     'deleteSupplier' : IDL.Func([IDL.Text], [], []),
     'getAllBillings' : IDL.Func([], [IDL.Vec(Billing)], ['query']),
     'getAllCustomers' : IDL.Func([], [IDL.Vec(CustomerProfile)], ['query']),
-    'getAllExpenses' : IDL.Func([], [IDL.Vec(Expense)], ['query']),
-    'getAllPayments' : IDL.Func([], [IDL.Vec(Payment)], ['query']),
     'getAllPurchaseOrders' : IDL.Func([], [IDL.Vec(PurchaseOrder)], ['query']),
+    'getAllRetailEntries' : IDL.Func([], [IDL.Vec(RetailEntry)], ['query']),
     'getAllSuppliers' : IDL.Func([], [IDL.Vec(SupplierProfile)], ['query']),
     'getBilling' : IDL.Func([IDL.Text], [IDL.Opt(Billing)], ['query']),
     'getCallerUserProfile' : IDL.Func([], [IDL.Opt(UserProfile)], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
     'getCompany' : IDL.Func([IDL.Text], [IDL.Opt(CompanyDetails)], ['query']),
     'getCustomer' : IDL.Func([IDL.Text], [IDL.Opt(CustomerProfile)], ['query']),
+    'getCustomerPendingBalance' : IDL.Func(
+        [IDL.Text],
+        [IDL.Float64],
+        ['query'],
+      ),
     'getDepotInventory' : IDL.Func([], [IDL.Vec(ProductInventory)], ['query']),
     'getEstimate' : IDL.Func([IDL.Nat], [IDL.Opt(Estimate)], ['query']),
-    'getExpense' : IDL.Func([IDL.Text], [IDL.Opt(Expense)], ['query']),
-    'getPayment' : IDL.Func([IDL.Text], [IDL.Opt(Payment)], ['query']),
     'getPurchaseOrder' : IDL.Func(
         [IDL.Text],
         [IDL.Opt(PurchaseOrder)],
         ['query'],
       ),
+    'getRetailEntry' : IDL.Func([IDL.Text], [IDL.Opt(RetailEntry)], ['query']),
     'getSupplier' : IDL.Func([IDL.Text], [IDL.Opt(SupplierProfile)], ['query']),
     'getUserProfile' : IDL.Func(
         [IDL.Principal],
@@ -403,10 +420,9 @@ export const idlFactory = ({ IDL }) => {
     'saveCallerUserProfile' : IDL.Func([UserProfile], [], []),
     'updateBilling' : IDL.Func([IDL.Text, Billing], [], []),
     'updateCustomer' : IDL.Func([IDL.Text, CustomerProfile], [], []),
-    'updatePayment' : IDL.Func([IDL.Text, Payment], [], []),
     'updateProduct' : IDL.Func([IDL.Text, ProductInventory], [], []),
     'updatePurchaseOrder' : IDL.Func([IDL.Text, PurchaseOrder], [], []),
-    'updateRetailEntry' : IDL.Func([IDL.Text, Expense], [], []),
+    'updateRetailEntry' : IDL.Func([IDL.Text, RetailEntry], [], []),
     'updateSupplier' : IDL.Func([IDL.Text, SupplierProfile], [], []),
     'uploadBillImage' : IDL.Func([ExternalBlob], [ExternalBlob], []),
   });
